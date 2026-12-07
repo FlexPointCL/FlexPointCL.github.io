@@ -149,14 +149,11 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "¿Qué hace FlexPoint exactamente?", "acceptedAnswer": { "@type": "Answer", "text": "FlexPoint es un ecosistema de soluciones digitales para empresas chilenas. Desarrollamos herramientas SaaS de IA conversacional, automatización de WhatsApp y dashboards de negocio." } },
-        { "@type": "Question", "name": "¿Necesito equipo técnico o legal para usar FLEXLEY21?", "acceptedAnswer": { "@type": "Answer", "text": "No. La evaluación de Ley 21.719 se completa 100% online en 15 minutos, sin registro previo. Respondes sobre 12 dominios regulatorios y obtienes tu Compliance Score al instante, gratis." } },
-        { "@type": "Question", "name": "¿FLEXAGENT puede banear mi número de WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "FLEXAGENT opera con tu número de WhatsApp real, evitando los costos por conversación de Meta Business y respondiendo de forma controlada para minimizar riesgos de bloqueo." } },
-        { "@type": "Question", "name": "¿Necesito Meta Business API para usar FLEXAGENT?", "acceptedAnswer": { "@type": "Answer", "text": "No. FLEXAGENT funciona con tu número de WhatsApp actual sin aprobación de Meta ni costos por conversación." } },
         { "@type": "Question", "name": "¿En qué industrias funciona mejor FlexPoint?", "acceptedAnswer": { "@type": "Answer", "text": "Inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en Chile." } },
-        { "@type": "Question", "name": "¿Cuánto tiempo tarda la implementación?", "acceptedAnswer": { "@type": "Answer", "text": "FLEXLEY21 entrega resultados en 15 minutos. FLEXAGENT se implementan tras una demo, en pocos días. Proyectos a medida toman entre 1 y 3 semanas." } },
+        { "@type": "Question", "name": "¿Cuánto tiempo tarda la implementación?", "acceptedAnswer": { "@type": "Answer", "text": "Nuestras herramientas listas se implementan tras una demo, en pocos días. Proyectos a medida toman entre 1 y 3 semanas." } },
         { "@type": "Question", "name": "¿Tienen soporte en Chile?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todo el equipo está en Chile con soporte por WhatsApp en horario hábil." } },
-        { "@type": "Question", "name": "¿Qué es un agente de inteligencia artificial para ventas?", "acceptedAnswer": { "@type": "Answer", "text": "Un agente de inteligencia artificial para ventas es un sistema de IA que realiza llamadas, responde mensajes y califica prospectos de manera autónoma, sin intervención humana. FLEXAGENT de FlexPoint es un ejemplo: agentes IA que atienden y venden por WhatsApp 24/7." } },
-        { "@type": "Question", "name": "¿Cuánto cuesta implementar inteligencia artificial en una empresa chilena?", "acceptedAnswer": { "@type": "Answer", "text": "El costo varía según el producto. FLEXLEY21 es gratuito. FLEXAGENT tienen planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita." } },
+        { "@type": "Question", "name": "¿Qué es un agente de inteligencia artificial para ventas?", "acceptedAnswer": { "@type": "Answer", "text": "Un agente de inteligencia artificial para ventas es un sistema de IA que realiza llamadas, responde mensajes y califica prospectos de manera autónoma, sin intervención humana. En FlexPoint los aplicamos para atender y vender por WhatsApp 24/7." } },
+        { "@type": "Question", "name": "¿Cuánto cuesta implementar inteligencia artificial en una empresa chilena?", "acceptedAnswer": { "@type": "Answer", "text": "El costo varía según la solución. Ofrecemos herramientas gratuitas y planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita." } },
         { "@type": "Question", "name": "¿Cómo puede la inteligencia artificial ayudar a mi empresa a vender más?", "acceptedAnswer": { "@type": "Answer", "text": "La IA puede automatizar la prospección telefónica, responder clientes en WhatsApp las 24 horas, enviar campañas masivas de mensajes y generar reportes automáticos. Empresas que usan FlexPoint han reducido hasta 40% sus tiempos operativos y triplicado la velocidad de conversión de prospectos." } }
       ]
     }
@@ -505,10 +502,9 @@
             text-decoration:none;
             color:inherit;
             display:flex; flex-direction:column; gap:0.9rem;
-            transition:background .15s;
+            transition:background .2s, box-shadow .2s;
         }
-        .producto-card:hover{ background:var(--signal-soft); }
-        .producto-card:hover .producto-link svg{ transform:translateX(3px); }
+        .producto-card:hover{ background:var(--signal-soft); box-shadow:inset 0 0 0 1px var(--signal); }
         .producto-icon{
             width:26px; height:26px;
             color:var(--ink-faint);
@@ -531,15 +527,6 @@
             font-size:1.15rem;
         }
         .producto-card p{ font-size:0.92rem; flex:1; }
-        .producto-link{
-            font-family:var(--font-mono);
-            font-size:0.74rem;
-            text-transform:uppercase;
-            letter-spacing:0.04em;
-            color:var(--signal);
-            display:inline-flex; align-items:center; gap:0.4em;
-        }
-        .producto-link svg{ transition:transform .15s; }
 
         /* ─── SERVICIOS ─── */
         .services-grid{
@@ -1025,34 +1012,30 @@
                 <p class="section-desc" data-es="Cuatro productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile." data-en="Four AI products built by FlexPoint, available today. Each one solves a concrete problem in your business operations in Chile.">Cuatro productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile.</p>
             </div>
             <div class="productos-grid">
-                <a href="https://flexley21.flexpoint.cl/" target="_blank" rel="noopener noreferrer" class="producto-card">
+                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><path d="M6 22a10 10 0 1 1 20 0"/><path d="M16 22 21 13"/><circle cx="16" cy="22" r="1.3" fill="currentColor" stroke="none"/></svg>
                     <div class="producto-code"><span data-es="CUMPLIMIENTO" data-en="COMPLIANCE">CUMPLIMIENTO</span><span>01</span></div>
                     <h3>FLEXLEY21</h3>
                     <p data-es="Evalúa el cumplimiento de tu empresa con la Ley 21.719 de Protección de Datos en 15 minutos. Compliance Score y roadmap de remediación, 100% gratis." data-en="Evaluate your company's compliance with Chile's Law 21.719 on Data Protection in 15 minutes. Compliance Score and remediation roadmap, 100% free.">Evalúa el cumplimiento de tu empresa con la Ley 21.719 de Protección de Datos en 15 minutos. Compliance Score y roadmap de remediación, 100% gratis.</p>
-                    <span class="producto-link"><span data-es="Ver producto" data-en="View product">Ver producto</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </a>
-                <a href="https://flexagent.flexpoint.cl/" target="_blank" rel="noopener noreferrer" class="producto-card">
+                </div>
+                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><path d="M7 9h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 4v-4H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><circle cx="12.5" cy="14.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="19.5" cy="14.5" r="0.9" fill="currentColor" stroke="none"/></svg>
                     <div class="producto-code"><span>WHATSAPP</span><span>02</span></div>
                     <h3>FLEXAGENT</h3>
                     <p data-es="Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7 con memoria real de cada cliente. Sin costos por conversación de Meta." data-en="AI agents that assist, quote, schedule and collect payments via WhatsApp 24/7 with real memory of each customer. No Meta conversation costs.">Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7 con memoria real de cada cliente. Sin costos por conversación de Meta.</p>
-                    <span class="producto-link"><span data-es="Ver producto" data-en="View product">Ver producto</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </a>
-                <a href="https://futuria.flexpoint.cl/" target="_blank" rel="noopener noreferrer" class="producto-card">
+                </div>
+                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3.6"/><path d="M16 4v3.4M16 24.6V28M4 16h3.4M24.6 16H28"/></svg>
                     <div class="producto-code"><span data-es="EDUCACIÓN" data-en="EDUCATION">EDUCACIÓN</span><span>03</span></div>
                     <h3>FUTURIA</h3>
                     <p data-es="Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio." data-en="Vocational test, career compatibility and PAES admission simulator in under 60 seconds. Free for high school students.">Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio.</p>
-                    <span class="producto-link"><span data-es="Ver producto" data-en="View product">Ver producto</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </a>
-                <a href="https://flexprospeccion.flexpoint.cl/" target="_blank" rel="noopener noreferrer" class="producto-card">
+                </div>
+                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><path d="M5 6h22l-8 10v9l-6 3v-12L5 6Z"/></svg>
                     <div class="producto-code"><span data-es="PROSPECCIÓN" data-en="PROSPECTING">PROSPECCIÓN</span><span>04</span></div>
                     <h3>FLEXPROSPECTA</h3>
                     <p data-es="Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares y genera mensajes de contacto humanizados, sin intervención manual." data-en="Extracts leads from 7 sources, scores them with FlexScore™ across 5 pillars and generates humanized outreach messages, with no manual work.">Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares y genera mensajes de contacto humanizados, sin intervención manual.</p>
-                    <span class="producto-link"><span data-es="Ver producto" data-en="View product">Ver producto</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1267,24 +1250,12 @@
                     <div class="faq-answer" data-es="FlexPoint es un ecosistema de soluciones digitales para empresas chilenas. Desarrollamos herramientas SaaS de IA conversacional, automatización de WhatsApp y dashboards de negocio — todo diseñado para que tu empresa opere más rápido y venda más sin aumentar el equipo." data-en="FlexPoint is a digital solutions ecosystem for Chilean businesses. We develop conversational AI SaaS tools, WhatsApp automation and business dashboards — all designed so your company operates faster and sells more without growing the team.">FlexPoint es un ecosistema de soluciones digitales para empresas chilenas. Desarrollamos herramientas SaaS de IA conversacional, automatización de WhatsApp y dashboards de negocio — todo diseñado para que tu empresa opere más rápido y venda más sin aumentar el equipo.</div>
                 </details>
                 <details class="faq-item">
-                    <summary class="faq-question" data-es="¿Necesito equipo técnico o legal para usar FLEXLEY21?" data-en="Do I need a technical or legal team to use FLEXLEY21?">¿Necesito equipo técnico o legal para usar FLEXLEY21?</summary>
-                    <div class="faq-answer" data-es="No. La evaluación de Ley 21.719 se completa 100% online en 15 minutos, sin registro previo ni instalaciones. Respondes sobre 12 dominios regulatorios y obtienes tu Compliance Score al instante, gratis." data-en="No. The Law 21.719 evaluation is completed 100% online in 15 minutes, with no prior registration or installations. You answer questions across 12 regulatory domains and get your Compliance Score instantly, for free.">No. La evaluación de Ley 21.719 se completa 100% online en 15 minutos, sin registro previo ni instalaciones. Respondes sobre 12 dominios regulatorios y obtienes tu Compliance Score al instante, gratis.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question" data-es="¿FLEXAGENT puede banear mi número de WhatsApp?" data-en="Can FLEXAGENT ban my WhatsApp number?">¿FLEXAGENT puede banear mi número de WhatsApp?</summary>
-                    <div class="faq-answer" data-es="FLEXAGENT opera con tu número de WhatsApp real y responde de forma controlada, sin depender de envíos masivos descuidados, minimizando el riesgo de bloqueo. Además evita los costos por conversación de Meta Business." data-en="FLEXAGENT operates with your real WhatsApp number and responds in a controlled way, without relying on careless bulk sends, minimizing the risk of a ban. It also avoids Meta Business conversation costs.">FLEXAGENT opera con tu número de WhatsApp real y responde de forma controlada, sin depender de envíos masivos descuidados, minimizando el riesgo de bloqueo. Además evita los costos por conversación de Meta Business.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question" data-es="¿Necesito contratar Meta Business API para usar FLEXAGENT?" data-en="Do I need to hire the Meta Business API to use FLEXAGENT?">¿Necesito contratar Meta Business API para usar FLEXAGENT?</summary>
-                    <div class="faq-answer" data-es="No. FLEXAGENT funciona con tu número de WhatsApp actual — sin aprobación de Meta, sin templates pre-aprobados y sin costo por conversación. Conectas hoy y respondes hoy." data-en="No. FLEXAGENT works with your current WhatsApp number — no Meta approval, no pre-approved templates and no per-conversation cost. You connect today and respond today.">No. FLEXAGENT funciona con tu número de WhatsApp actual — sin aprobación de Meta, sin templates pre-aprobados y sin costo por conversación. Conectas hoy y respondes hoy.</div>
-                </details>
-                <details class="faq-item">
                     <summary class="faq-question" data-es="¿En qué industrias funciona mejor FlexPoint?" data-en="In which industries does FlexPoint work best?">¿En qué industrias funciona mejor FlexPoint?</summary>
                     <div class="faq-answer" data-es="Nuestros productos están optimizados para inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en Chile. Cualquier negocio que tenga prospectos, clientes recurrentes o procesos repetitivos puede beneficiarse." data-en="Our products are optimized for real estate, health centers, retail, education, insurance and B2B companies in Chile. Any business with prospects, recurring customers or repetitive processes can benefit.">Nuestros productos están optimizados para inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en Chile. Cualquier negocio que tenga prospectos, clientes recurrentes o procesos repetitivos puede beneficiarse.</div>
                 </details>
                 <details class="faq-item">
                     <summary class="faq-question" data-es="¿Cuánto tiempo tarda la implementación?" data-en="How long does implementation take?">¿Cuánto tiempo tarda la implementación?</summary>
-                    <div class="faq-answer" data-es="Depende del producto. FLEXLEY21 entrega tu resultado en 15 minutos. FLEXAGENT se implementan tras una demo, normalmente en pocos días. Proyectos de automatización a medida o dashboards personalizados toman entre 1 y 3 semanas según complejidad." data-en="It depends on the product. FLEXLEY21 delivers your result in 15 minutes. FLEXAGENT are implemented after a demo, usually within a few days. Custom automation projects or personalized dashboards take between 1 and 3 weeks depending on complexity.">Depende del producto. FLEXLEY21 entrega tu resultado en 15 minutos. FLEXAGENT se implementan tras una demo, normalmente en pocos días. Proyectos de automatización a medida o dashboards personalizados toman entre 1 y 3 semanas según complejidad.</div>
+                    <div class="faq-answer" data-es="Depende de la solución. Nuestras herramientas listas se implementan tras una demo, normalmente en pocos días. Proyectos de automatización a medida o dashboards personalizados toman entre 1 y 3 semanas según complejidad." data-en="It depends on the solution. Our ready-made tools are implemented after a demo, usually within a few days. Custom automation projects or personalized dashboards take between 1 and 3 weeks depending on complexity.">Depende de la solución. Nuestras herramientas listas se implementan tras una demo, normalmente en pocos días. Proyectos de automatización a medida o dashboards personalizados toman entre 1 y 3 semanas según complejidad.</div>
                 </details>
                 <details class="faq-item">
                     <summary class="faq-question" data-es="¿Tienen soporte en español y en Chile?" data-en="Do you have support in Spanish and in Chile?">¿Tienen soporte en español y en Chile?</summary>
@@ -1292,11 +1263,11 @@
                 </details>
                 <details class="faq-item">
                     <summary class="faq-question" data-es="¿Qué es un agente de inteligencia artificial para ventas?" data-en="What is an artificial intelligence agent for sales?">¿Qué es un agente de inteligencia artificial para ventas?</summary>
-                    <div class="faq-answer" data-es="Un agente de inteligencia artificial para ventas es un sistema automatizado que realiza llamadas, responde mensajes y califica prospectos sin intervención humana. FLEXAGENT de FlexPoint es un ejemplo: agentes IA que atienden y venden por WhatsApp 24/7." data-en="An artificial intelligence agent for sales is an automated system that makes calls, responds to messages and qualifies prospects without human intervention. FlexPoint's FLEXAGENT is an example: AI agents that serve customers and sell over WhatsApp 24/7.">Un agente de inteligencia artificial para ventas es un sistema automatizado que realiza llamadas, responde mensajes y califica prospectos sin intervención humana. FLEXAGENT de FlexPoint es un ejemplo: agentes IA que atienden y venden por WhatsApp 24/7.</div>
+                    <div class="faq-answer" data-es="Un agente de inteligencia artificial para ventas es un sistema automatizado que realiza llamadas, responde mensajes y califica prospectos sin intervención humana. En FlexPoint los aplicamos para atender y vender por WhatsApp 24/7." data-en="An artificial intelligence agent for sales is an automated system that makes calls, responds to messages and qualifies prospects without human intervention. At FlexPoint we use them to serve customers and sell over WhatsApp 24/7.">Un agente de inteligencia artificial para ventas es un sistema automatizado que realiza llamadas, responde mensajes y califica prospectos sin intervención humana. En FlexPoint los aplicamos para atender y vender por WhatsApp 24/7.</div>
                 </details>
                 <details class="faq-item">
                     <summary class="faq-question" data-es="¿Cuánto cuesta implementar inteligencia artificial en una empresa chilena?" data-en="How much does it cost to implement artificial intelligence in a Chilean company?">¿Cuánto cuesta implementar inteligencia artificial en una empresa chilena?</summary>
-                    <div class="faq-answer" data-es="El costo varía según el producto. FLEXLEY21 es 100% gratuito. FLEXAGENT tienen planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita de tu empresa." data-en="The cost varies by product. FLEXLEY21 is 100% free. FLEXAGENT have monthly plans with no initial infrastructure investment. Custom automation projects are quoted by complexity. Contact us via WhatsApp for a free evaluation of your company.">El costo varía según el producto. FLEXLEY21 es 100% gratuito. FLEXAGENT tienen planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita de tu empresa.</div>
+                    <div class="faq-answer" data-es="El costo varía según la solución. Ofrecemos herramientas gratuitas y planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita de tu empresa." data-en="The cost varies by solution. We offer free tools and monthly plans with no initial infrastructure investment. Custom automation projects are quoted by complexity. Contact us via WhatsApp for a free evaluation of your company.">El costo varía según la solución. Ofrecemos herramientas gratuitas y planes mensuales sin inversión inicial en infraestructura. Proyectos de automatización a medida se cotizan según complejidad. Contáctanos por WhatsApp para una evaluación gratuita de tu empresa.</div>
                 </details>
                 <details class="faq-item">
                     <summary class="faq-question" data-es="¿Cómo puede la inteligencia artificial ayudar a mi empresa a vender más?" data-en="How can artificial intelligence help my company sell more?">¿Cómo puede la inteligencia artificial ayudar a mi empresa a vender más?</summary>
