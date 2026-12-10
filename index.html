@@ -469,6 +469,42 @@
             .hero-grid{ grid-template-columns:1fr; }
         }
 
+
+        /* ─── DEMO MARÍA (P30): "Haz que MARÍA te llame" ─── */
+        .maria-franja{ display:block; background:var(--signal-ink); color:#fff; text-align:center; padding:0.6rem 1rem; font-size:0.85rem; text-decoration:none; }
+        .maria-franja b{ color:#B7E0CC; }
+        .maria-franja:hover{ text-decoration:underline; }
+        .btn-maria{ display:inline-flex; align-items:center; gap:0.85rem; background:var(--amber); color:#fff; border:1px solid var(--amber); padding:1rem 1.4rem; text-decoration:none; box-shadow:0 0 0 6px rgba(184,115,38,0.18); margin-bottom:1rem; transition:transform .15s; }
+        .btn-maria:hover{ transform:translateY(-2px); }
+        .btn-maria:active{ transform:scale(.97); }
+        .btn-maria .tel{ width:2.1rem; height:2.1rem; border-radius:50%; background:rgba(255,255,255,0.2); display:grid; place-items:center; font-size:1rem; animation:maria-vibra 1.4s infinite; }
+        .btn-maria .t1{ display:block; font-family:var(--font-mono); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
+        .btn-maria .t2{ display:block; font-size:0.75rem; opacity:0.9; margin-top:2px; }
+        .maria-nota{ font-size:0.82rem; color:var(--ink-soft); margin-top:0.9rem; }
+        .maria-quien{ display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+        .maria-avatar{ width:3.6rem; height:3.6rem; border-radius:50%; background:var(--signal-ink); color:#B7E0CC; display:grid; place-items:center; font-family:var(--font-display); font-size:1.6rem; box-shadow:0 0 0 5px var(--paper-raised), 0 0 0 7px var(--signal-soft); flex-shrink:0; }
+        .maria-quien .n{ font-family:var(--font-display); font-size:1.5rem; line-height:1; }
+        .maria-quien .r{ font-size:0.8rem; color:var(--ink-soft); margin-top:0.25rem; }
+        .maria-burbuja{ background:var(--signal-soft); border-left:3px solid var(--signal); padding:0.7rem 0.85rem; font-size:0.9rem; line-height:1.5; margin-bottom:0.6rem; }
+        .maria-burbuja.cliente{ background:rgba(184,115,38,0.1); border-color:var(--amber); margin-left:2rem; }
+        .maria-botones{ display:flex; gap:0.7rem; margin-top:1rem; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; }
+        .maria-botones span{ flex:1; text-align:center; padding:0.6rem; color:#fff; }
+        #demo-maria .maria-pasos{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line-strong); }
+        .maria-paso{ padding:1.4rem; border-right:1px solid var(--line-strong); background:var(--paper-raised); }
+        .maria-paso:last-child{ border-right:0; background:var(--signal-ink); color:#fff; }
+        .maria-paso .num{ font-family:var(--font-mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); }
+        .maria-paso h3{ font-family:var(--font-display); font-size:1.25rem; margin:0.6rem 0 0.4rem; }
+        .maria-paso p{ font-size:0.88rem; color:var(--ink-soft); margin:0; }
+        .maria-paso:last-child h3{ color:#fff; }
+        .maria-paso:last-child p{ color:#B7E0CC; }
+        .maria-paso .ej{ margin-top:0.8rem; font-family:var(--font-mono); font-size:0.78rem; background:var(--signal-soft); color:var(--signal-ink); padding:0.45rem 0.6rem; }
+        .maria-paso:last-child .ej{ background:rgba(255,255,255,0.1); color:#fff; }
+        .maria-cierre{ margin-top:2rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+        @keyframes maria-vibra{ 0%,50%,100%{ transform:rotate(0) } 10%,30%{ transform:rotate(-14deg) } 20%,40%{ transform:rotate(14deg) } }
+        @media (prefers-reduced-motion: reduce){ .btn-maria .tel{ animation:none; } }
+        @media (max-width:900px){ #demo-maria .maria-pasos{ grid-template-columns:1fr 1fr; } .maria-paso:nth-child(2){ border-right:0; } .maria-paso:nth-child(-n+2){ border-bottom:1px solid var(--line-strong); } }
+        @media (max-width:560px){ #demo-maria .maria-pasos{ grid-template-columns:1fr; } .maria-paso{ border-right:0; border-bottom:1px solid var(--line-strong); } .btn-maria{ width:100%; } }
+
         /* ─── SECTIONS ─── */
         section{
             padding:clamp(3.5rem,7vw,5.5rem) 0;
@@ -884,6 +920,9 @@
 </head>
 <body>
 
+    <!-- DEMO MARÍA: franja superior -->
+    <a class="maria-franja" href="https://wa.me/56985835922?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer"><span data-es="🔔 NUEVO · Prueba gratis: deja que nuestra agente MARÍA te llame ahora y atienda como si fuera tu empresa" data-en="🔔 NEW · Free trial: let our agent MARÍA call you now and answer as if she worked at your company">🔔 NUEVO · Prueba gratis: deja que nuestra agente MARÍA te llame ahora y atienda como si fuera tu empresa</span></a>
+
     <!-- NAV -->
     <nav>
         <a href="#" class="nav-brand"><span class="dot"></span>FlexPoint</a>
@@ -909,35 +948,29 @@
             <div>
                 <span class="section-label" data-es="IA para empresas en Chile — sin código, sin esperas" data-en="AI for companies in Chile — no code, no waiting">IA para empresas en Chile — sin código, sin esperas</span>
                 <h1 class="hero-headline" data-es="IA que llama, responde y vende por ti — 24/7" data-en="AI that calls, responds and sells for you — 24/7">IA que llama, responde y vende por ti — 24/7</h1>
-                <p class="hero-sub" data-es="Automatiza lo que hoy consume tiempo de tu equipo: llamadas de prospección, WhatsApp, reportes. FlexPoint lo hace por ti — implementado en días, no meses." data-en="Automate what consumes your team's time today: prospecting calls, WhatsApp, reports. FlexPoint does it for you — implemented in days, not months.">Automatiza lo que hoy consume tiempo de tu equipo: llamadas de prospección, WhatsApp, reportes. FlexPoint lo hace por ti — implementado en días, no meses.</p>
+                <p class="hero-sub" data-es="No te lo contamos: escúchalo. Dinos el nombre y rubro de tu empresa y en 1 minuto MARÍA te llama, atendiendo como si trabajara contigo." data-en="We won't tell you: hear it. Give us your company's name and industry and in 1 minute MARÍA calls you, answering as if she worked with you.">No te lo contamos: escúchalo. Dinos el nombre y rubro de tu empresa y en 1 minuto MARÍA te llama, atendiendo como si trabajara contigo.</p>
+                <a href="https://wa.me/56985835922?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer" class="btn-maria" data-evento="demo-maria-hero">
+                    <span class="tel" aria-hidden="true">📞</span>
+                    <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · 2 minutos · por WhatsApp" data-en="Free · 2 minutes · via WhatsApp">Gratis · 2 minutos · por WhatsApp</span></span>
+                </a>
                 <div class="hero-actions">
                     <button onclick="openCalendly()" class="btn btn-solid" data-es="Agendar reunión gratis" data-en="Book a free meeting">Agendar reunión gratis</button>
                     <a href="/roi/" target="_blank" rel="noopener noreferrer" class="btn" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a>
                 </div>
+                <p class="maria-nota" data-es="Sin formularios: se abre WhatsApp, respondes 4 preguntas y suena tu teléfono." data-en="No forms: WhatsApp opens, you answer 4 questions and your phone rings.">Sin formularios: se abre WhatsApp, respondes 4 preguntas y suena tu teléfono.</p>
             </div>
-            <div class="signal-panel">
+            <div class="signal-panel" aria-label="Ejemplo de llamada con MARÍA">
                 <div class="signal-panel-head">
-                    <span data-es="Panel de señal — hoy" data-en="Signal panel — today">Panel de señal — hoy</span>
-                    <span class="live" data-es="en línea" data-en="online">en línea</span>
+                    <span data-es="Llamada en curso — demo" data-en="Call in progress — demo">Llamada en curso — demo</span>
+                    <span class="live" data-es="en vivo" data-en="live">en vivo</span>
                 </div>
-                <div class="readout">
-                    <div class="readout-item">
-                        <div class="num">&lt;1s</div>
-                        <div class="lbl" data-es="Tiempo de respuesta" data-en="Response time">Tiempo de respuesta</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="num">24/7</div>
-                        <div class="lbl" data-es="Disponibilidad" data-en="Availability">Disponibilidad</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="num" data-target="40" data-prefix="+" data-suffix="%" data-loop="true">0</div>
-                        <div class="lbl" data-es="Reducción operativa" data-en="Operational reduction">Reducción operativa</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="num">4</div>
-                        <div class="lbl" data-es="Productos activos" data-en="Active products">Productos activos</div>
-                    </div>
+                <div class="maria-quien">
+                    <div class="maria-avatar" aria-hidden="true">M</div>
+                    <div><div class="n">MARÍA</div><div class="r" data-es="Agente IA · Jardines del Sur" data-en="AI agent · Jardines del Sur">Agente IA · Jardines del Sur</div></div>
                 </div>
+                <div class="maria-burbuja" data-es="“Hola Jorge, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”" data-en="“Hi Jorge, I'm María from Jardines del Sur, we're a gardening company. How can I help you?”">“Hola Jorge, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”</div>
+                <div class="maria-burbuja cliente" data-es="“¿Dónde están ubicados y qué horario tienen?”" data-en="“Where are you located and what are your hours?”">“¿Dónde están ubicados y qué horario tienen?”</div>
+                <div class="maria-burbuja" data-es="“Estamos en Santiago y atendemos de lunes a viernes. ¿Quieres que te envíe una cotización por WhatsApp?”" data-en="“We're in Santiago, open Monday to Friday. Shall I send you a quote on WhatsApp?”">“Estamos en Santiago y atendemos de lunes a viernes. ¿Quieres que te envíe una cotización por WhatsApp?”</div>
                 <div class="waveform-wrap">
                     <canvas id="heroWaveform" width="600" height="46" aria-hidden="true"></canvas>
                     <div class="waveform-playhead" aria-hidden="true"></div>
@@ -946,6 +979,29 @@
                         <span id="waveformTimer">00:00</span>
                     </div>
                 </div>
+                <div class="maria-botones" aria-hidden="true"><span style="background:#B04A3A" data-es="Colgar" data-en="Hang up">Colgar</span><span style="background:var(--signal)" data-es="Altavoz" data-en="Speaker">Altavoz</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO MARÍA: 4 pasos -->
+    <section id="demo-maria">
+        <div class="wrap">
+            <div class="section-header">
+                <span class="section-label" data-es="Pruébalo en 1 minuto" data-en="Try it in 1 minute">Pruébalo en 1 minuto</span>
+                <h2 class="section-title" data-es="Tu empresa, atendida por IA. En tu propio teléfono." data-en="Your company, answered by AI. On your own phone.">Tu empresa, atendida por IA. En tu propio teléfono.</h2>
+            </div>
+            <div class="maria-pasos reveal">
+                <div class="maria-paso"><div class="num" data-es="01 — Toca el botón" data-en="01 — Tap the button">01 — Toca el botón</div><h3 data-es="Se abre WhatsApp" data-en="WhatsApp opens">Se abre WhatsApp</h3><p data-es="Con el mensaje listo para enviar." data-en="With the message ready to send.">Con el mensaje listo para enviar.</p><div class="ej">“Quiero una prueba”</div></div>
+                <div class="maria-paso"><div class="num" data-es="02 — Tus datos" data-en="02 — Your details">02 — Tus datos</div><h3 data-es="Nombre y apellido" data-en="First and last name">Nombre y apellido</h3><p data-es="Para que MARÍA te salude por tu nombre." data-en="So MARÍA greets you by name.">Para que MARÍA te salude por tu nombre.</p><div class="ej">“Jorge Corvalán”</div></div>
+                <div class="maria-paso"><div class="num" data-es="03 — Tu empresa" data-en="03 — Your company">03 — Tu empresa</div><h3 data-es="Empresa y rubro" data-en="Company and industry">Empresa y rubro</h3><p data-es="Real o inventada: tú decides." data-en="Real or made up: your call.">Real o inventada: tú decides.</p><div class="ej">“Jardines del Sur · jardinería”</div></div>
+                <div class="maria-paso"><div class="num" data-es="04 — Contesta" data-en="04 — Answer">04 — Contesta</div><h3 data-es="MARÍA te llama 📞" data-en="MARÍA calls you 📞">MARÍA te llama 📞</h3><p data-es="En 1 a 2 minutos. Pregúntale lo que un cliente le preguntaría a tu empresa." data-en="In 1 to 2 minutes. Ask what a customer would ask your company.">En 1 a 2 minutos. Pregúntale lo que un cliente le preguntaría a tu empresa.</p><div class="ej" data-es="Llamada gratis · máx. 2 min" data-en="Free call · max. 2 min">Llamada gratis · máx. 2 min</div></div>
+            </div>
+            <div class="maria-cierre">
+                <a href="https://wa.me/56985835922?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer" class="btn-maria" data-evento="demo-maria-pasos">
+                    <span class="tel" aria-hidden="true">📞</span>
+                    <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · solo celulares de Chile" data-en="Free · Chilean mobiles only">Gratis · solo celulares de Chile</span></span>
+                </a>
             </div>
         </div>
     </section>
