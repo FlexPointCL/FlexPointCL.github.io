@@ -9,7 +9,7 @@ FlexPoint desarrolla y opera un ecosistema de productos de inteligencia artifici
 - **FLEXLEY21**: Evaluación online de cumplimiento con la Ley 21.719 de Protección de Datos Personales de Chile. Entrega un Compliance Score en 15 minutos, sin registro previo, identificando brechas críticas y un roadmap de remediación.
 - **FLEXAGENT**: Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7, con memoria real de cada cliente y sin costos por conversación de Meta Business.
 - **FUTURIA**: Orientación universitaria inteligente. Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos, gratis para estudiantes de 3° y 4° medio.
-- **FLEXPROSPECTA**: Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares usando IA y genera mensajes de contacto humanizados, sin intervención manual.
+- **FLEXMENU**: Carta digital con código QR, platos en 3D para restaurantes.
 
 ## Servicios a medida
 
@@ -44,7 +44,6 @@ Inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en C
 - FLEXLEY21: https://flexley21.flexpoint.cl
 - FLEXAGENT: https://flexagent.flexpoint.cl
 - FUTURIA: https://futuria.flexpoint.cl
-- FLEXPROSPECTA: https://flexprospeccion.flexpoint.cl
 
 ## Legal
 

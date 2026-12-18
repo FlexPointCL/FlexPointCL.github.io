@@ -130,9 +130,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "SoftwareApplication",
-              "name": "FLEXPROSPECTA",
-              "description": "Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares con IA y genera mensajes de contacto humanizados, sin intervención manual.",
-              "url": "https://flexprospeccion.flexpoint.cl",
+              "name": "FLEXMENU",
+              "description": "Carta digital con código QR, platos en 3D para restaurantes en Chile.",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "Web",
               "inLanguage": "es-CL",
@@ -916,6 +915,28 @@
             .compare-divider{ border:none; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:0.75rem 0; }
             .compare-divider svg{ transform:rotate(90deg); }
         }
+        /* ─── QR Y FLUJO MARÍA ─── */
+        .maria-cta{ display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; margin-bottom:0.9rem; }
+        .maria-cta .btn-maria{ margin:0; }
+        .maria-flujo{ list-style:none; padding:0; margin:1.25rem 0 0.6rem; display:flex; flex-wrap:wrap; gap:0.5rem; }
+        .maria-flujo li{ display:flex; align-items:center; gap:0.45rem; font-size:0.78rem; padding:0.35rem 0.7rem 0.35rem 0.4rem; border:1px solid var(--line-strong); border-radius:99px; background:var(--paper-raised); }
+        .maria-flujo b{ display:grid; place-items:center; width:1.25rem; height:1.25rem; border-radius:50%; background:var(--signal); color:var(--paper-raised); font:500 0.68rem var(--font-mono); }
+        #porque .stats-grid{ margin-top:2rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+        .porque-cta{ margin-top:1.5rem; }
+
+        /* ─── CONTACTO FLOTANTE ─── */
+        .wa-flotante{ position:fixed; right:1rem; bottom:1rem; z-index:60; opacity:.72; animation:wa-vuela 5s ease-in-out infinite; transition:opacity .2s; display:flex; flex-direction:column; align-items:center; gap:0.25rem; padding:0.4rem; background:var(--signal); color:var(--paper-raised); border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.22); text-decoration:none; font:500 0.75rem var(--font-mono); text-transform:uppercase; }
+        .wa-flotante:hover, .wa-flotante:focus-visible{ opacity:1; animation-play-state:paused; }
+        @keyframes wa-vuela{ 0%,100%{ transform:translate(0,0) rotate(0); } 25%{ transform:translate(-5px,-10px) rotate(-2deg); } 50%{ transform:translate(0,-16px) rotate(0); } 75%{ transform:translate(4px,-8px) rotate(2deg); } }
+        @media (prefers-reduced-motion: reduce){ .wa-flotante{ animation:none; } }
+        .wa-flotante img{ display:block; border-radius:6px; }
+        .wa-flotante svg{ display:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+        @media (max-width:900px), (hover:none) and (pointer:coarse){
+            .wa-flotante img{ display:none; }
+            .wa-flotante{ flex-direction:row; border-radius:99px; padding:0.75rem 1.1rem; gap:0.5rem; }
+            .wa-flotante svg{ display:block; }
+            footer{ padding-bottom:5.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -949,15 +970,23 @@
                 <span class="section-label" data-es="IA para empresas en Chile — sin código, sin esperas" data-en="AI for companies in Chile — no code, no waiting">IA para empresas en Chile — sin código, sin esperas</span>
                 <h1 class="hero-headline" data-es="IA que llama, responde y vende por ti — 24/7" data-en="AI that calls, responds and sells for you — 24/7">IA que llama, responde y vende por ti — 24/7</h1>
                 <p class="hero-sub" data-es="No te lo contamos: escúchalo. Dinos el nombre y rubro de tu empresa y en 1 minuto MARÍA te llama, atendiendo como si trabajara contigo." data-en="We won't tell you: hear it. Give us your company's name and industry and in 1 minute MARÍA calls you, answering as if she worked with you.">No te lo contamos: escúchalo. Dinos el nombre y rubro de tu empresa y en 1 minuto MARÍA te llama, atendiendo como si trabajara contigo.</p>
-                <a href="https://wa.me/56963999017?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer" class="btn-maria" data-evento="demo-maria-hero">
-                    <span class="tel" aria-hidden="true">📞</span>
-                    <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · 2 minutos · por WhatsApp" data-en="Free · 2 minutes · via WhatsApp">Gratis · 2 minutos · por WhatsApp</span></span>
-                </a>
+                <div class="maria-cta">
+                    <a href="https://wa.me/56963999017?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer" class="btn-maria" data-evento="demo-maria-hero">
+                        <span class="tel" aria-hidden="true">📞</span>
+                        <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · 2 minutos · por WhatsApp" data-en="Free · 2 minutes · via WhatsApp">Gratis · 2 minutos · por WhatsApp</span></span>
+                    </a>
+                </div>
                 <div class="hero-actions">
                     <button onclick="openCalendly()" class="btn btn-solid" data-es="Agendar reunión gratis" data-en="Book a free meeting">Agendar reunión gratis</button>
                     <a href="/roi/" target="_blank" rel="noopener noreferrer" class="btn" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a>
                 </div>
-                <p class="maria-nota" data-es="Sin formularios: se abre WhatsApp, respondes 4 preguntas y suena tu teléfono." data-en="No forms: WhatsApp opens, you answer 4 questions and your phone rings.">Sin formularios: se abre WhatsApp, respondes 4 preguntas y suena tu teléfono.</p>
+                <ol class="maria-flujo">
+                    <li><b>1</b><span data-es="Toca el botón" data-en="Tap the button">Toca el botón</span></li>
+                    <li><b>2</b><span data-es="Tu nombre" data-en="Your name">Tu nombre</span></li>
+                    <li><b>3</b><span data-es="Empresa y rubro" data-en="Company and industry">Empresa y rubro</span></li>
+                    <li><b>4</b><span data-es="MARÍA te llama" data-en="MARÍA calls you">MARÍA te llama</span></li>
+                </ol>
+                <p class="maria-nota" data-es="Sin formularios, todo por WhatsApp. Llamada gratis de máximo 2 minutos, solo a celulares de Chile." data-en="No forms, all on WhatsApp. Free call, 2 minutes max, Chilean mobiles only.">Sin formularios, todo por WhatsApp. Llamada gratis de máximo 2 minutos, solo a celulares de Chile.</p>
             </div>
             <div class="signal-panel" aria-label="Ejemplo de llamada con MARÍA">
                 <div class="signal-panel-head">
@@ -968,7 +997,7 @@
                     <div class="maria-avatar" aria-hidden="true">M</div>
                     <div><div class="n">MARÍA</div><div class="r" data-es="Agente IA · Jardines del Sur" data-en="AI agent · Jardines del Sur">Agente IA · Jardines del Sur</div></div>
                 </div>
-                <div class="maria-burbuja" data-es="“Hola Jorge, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”" data-en="“Hi Jorge, I'm María from Jardines del Sur, we're a gardening company. How can I help you?”">“Hola Jorge, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”</div>
+                <div class="maria-burbuja" data-es="“Hola, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”" data-en="“Hi, I'm María from Jardines del Sur, we're a gardening company. How can I help you?”">“Hola, soy María de Jardines del Sur, somos una empresa de jardinería. ¿En qué te puedo ayudar?”</div>
                 <div class="maria-burbuja cliente" data-es="“¿Dónde están ubicados y qué horario tienen?”" data-en="“Where are you located and what are your hours?”">“¿Dónde están ubicados y qué horario tienen?”</div>
                 <div class="maria-burbuja" data-es="“Estamos en Santiago y atendemos de lunes a viernes. ¿Quieres que te envíe una cotización por WhatsApp?”" data-en="“We're in Santiago, open Monday to Friday. Shall I send you a quote on WhatsApp?”">“Estamos en Santiago y atendemos de lunes a viernes. ¿Quieres que te envíe una cotización por WhatsApp?”</div>
                 <div class="waveform-wrap">
@@ -980,81 +1009,6 @@
                     </div>
                 </div>
                 <div class="maria-botones" aria-hidden="true"><span style="background:#B04A3A" data-es="Colgar" data-en="Hang up">Colgar</span><span style="background:var(--signal)" data-es="Altavoz" data-en="Speaker">Altavoz</span></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DEMO MARÍA: 4 pasos -->
-    <section id="demo-maria">
-        <div class="wrap">
-            <div class="section-header">
-                <span class="section-label" data-es="Pruébalo en 1 minuto" data-en="Try it in 1 minute">Pruébalo en 1 minuto</span>
-                <h2 class="section-title" data-es="Tu empresa, atendida por IA. En tu propio teléfono." data-en="Your company, answered by AI. On your own phone.">Tu empresa, atendida por IA. En tu propio teléfono.</h2>
-            </div>
-            <div class="maria-pasos reveal">
-                <div class="maria-paso"><div class="num" data-es="01 — Toca el botón" data-en="01 — Tap the button">01 — Toca el botón</div><h3 data-es="Se abre WhatsApp" data-en="WhatsApp opens">Se abre WhatsApp</h3><p data-es="Con el mensaje listo para enviar." data-en="With the message ready to send.">Con el mensaje listo para enviar.</p><div class="ej">“Quiero una prueba”</div></div>
-                <div class="maria-paso"><div class="num" data-es="02 — Tus datos" data-en="02 — Your details">02 — Tus datos</div><h3 data-es="Nombre y apellido" data-en="First and last name">Nombre y apellido</h3><p data-es="Para que MARÍA te salude por tu nombre." data-en="So MARÍA greets you by name.">Para que MARÍA te salude por tu nombre.</p><div class="ej">“Jorge Corvalán”</div></div>
-                <div class="maria-paso"><div class="num" data-es="03 — Tu empresa" data-en="03 — Your company">03 — Tu empresa</div><h3 data-es="Empresa y rubro" data-en="Company and industry">Empresa y rubro</h3><p data-es="Real o inventada: tú decides." data-en="Real or made up: your call.">Real o inventada: tú decides.</p><div class="ej">“Jardines del Sur · jardinería”</div></div>
-                <div class="maria-paso"><div class="num" data-es="04 — Contesta" data-en="04 — Answer">04 — Contesta</div><h3 data-es="MARÍA te llama 📞" data-en="MARÍA calls you 📞">MARÍA te llama 📞</h3><p data-es="En 1 a 2 minutos. Pregúntale lo que un cliente le preguntaría a tu empresa." data-en="In 1 to 2 minutes. Ask what a customer would ask your company.">En 1 a 2 minutos. Pregúntale lo que un cliente le preguntaría a tu empresa.</p><div class="ej" data-es="Llamada gratis · máx. 2 min" data-en="Free call · max. 2 min">Llamada gratis · máx. 2 min</div></div>
-            </div>
-            <div class="maria-cierre">
-                <a href="https://wa.me/56963999017?text=Quiero%20una%20prueba" target="_blank" rel="noopener noreferrer" class="btn-maria" data-evento="demo-maria-pasos">
-                    <span class="tel" aria-hidden="true">📞</span>
-                    <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · solo celulares de Chile" data-en="Free · Chilean mobiles only">Gratis · solo celulares de Chile</span></span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ANTES / DESPUÉS -->
-    <section id="antes-despues">
-        <div class="wrap">
-            <div class="section-header">
-                <span class="section-label" data-es="La diferencia real" data-en="The real difference">La diferencia real</span>
-                <h2 class="section-title" data-es="Lo que cambia cuando dejas de hacerlo a mano" data-en="What changes when you stop doing it by hand">Lo que cambia cuando dejas de hacerlo a mano</h2>
-            </div>
-            <div class="compare-grid reveal">
-                <div class="compare-col before">
-                    <div class="compare-head" data-es="Sin FlexPoint" data-en="Without FlexPoint">Sin FlexPoint</div>
-                    <div class="compare-item">
-                        <span class="mark">×</span>
-                        <p data-es="WhatsApp sin responder fuera de horario, prospectos que se enfrían esperando." data-en="WhatsApp unanswered after hours, prospects going cold while they wait.">WhatsApp sin responder fuera de horario, prospectos que se enfrían esperando.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">×</span>
-                        <p data-es="Llamadas de prospección que dependen de que alguien tenga tiempo ese día." data-en="Prospecting calls that depend on someone having time that day.">Llamadas de prospección que dependen de que alguien tenga tiempo ese día.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">×</span>
-                        <p data-es="Reportes armados a mano en Excel, uno por uno, día por día." data-en="Reports built by hand in Excel, one by one, day by day.">Reportes armados a mano en Excel, uno por uno, día por día.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">×</span>
-                        <p data-es="Tu equipo más capacitado atrapado en tareas repetitivas." data-en="Your most capable team stuck doing repetitive tasks.">Tu equipo más capacitado atrapado en tareas repetitivas.</p>
-                    </div>
-                </div>
-                <div class="compare-divider" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </div>
-                <div class="compare-col after">
-                    <div class="compare-head" data-es="Con FlexPoint" data-en="With FlexPoint">Con FlexPoint</div>
-                    <div class="compare-item">
-                        <span class="mark">✓</span>
-                        <p data-es="Responde WhatsApp 24/7, sin fila de espera ni horario de oficina." data-en="Responds on WhatsApp 24/7, no queue, no office hours.">Responde WhatsApp 24/7, sin fila de espera ni horario de oficina.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">✓</span>
-                        <p data-es="Llama al prospecto en segundos, no cuando alguien tenga un hueco." data-en="Calls the prospect in seconds, not whenever someone has a gap.">Llama al prospecto en segundos, no cuando alguien tenga un hueco.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">✓</span>
-                        <p data-es="Dashboards que se actualizan solos, en tiempo real." data-en="Dashboards that update themselves, in real time.">Dashboards que se actualizan solos, en tiempo real.</p>
-                    </div>
-                    <div class="compare-item">
-                        <span class="mark">✓</span>
-                        <p data-es="Tu equipo enfocado en decisiones, no en tareas que puede hacer una IA." data-en="Your team focused on decisions, not on tasks an AI can do.">Tu equipo enfocado en decisiones, no en tareas que puede hacer una IA.</p>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -1087,51 +1041,11 @@
                     <p data-es="Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio." data-en="Vocational test, career compatibility and PAES admission simulator in under 60 seconds. Free for high school students.">Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio.</p>
                 </div>
                 <div class="producto-card">
-                    <svg class="producto-icon" viewBox="0 0 32 32"><path d="M5 6h22l-8 10v9l-6 3v-12L5 6Z"/></svg>
-                    <div class="producto-code"><span data-es="PROSPECCIÓN" data-en="PROSPECTING">PROSPECCIÓN</span><span>04</span></div>
-                    <h3>FLEXPROSPECTA</h3>
-                    <p data-es="Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares y genera mensajes de contacto humanizados, sin intervención manual." data-en="Extracts leads from 7 sources, scores them with FlexScore™ across 5 pillars and generates humanized outreach messages, with no manual work.">Extrae leads de 7 fuentes, los califica con FlexScore™ en 5 pilares y genera mensajes de contacto humanizados, sin intervención manual.</p>
+                    <svg class="producto-icon" viewBox="0 0 32 32"><path d="M9 4v24M6 4v7a3 3 0 0 0 6 0V4M23 28V4c-4 2-5 7-5 11h5"/></svg>
+                    <div class="producto-code"><span data-es="RESTAURANTES" data-en="RESTAURANTS">RESTAURANTES</span><span>04</span></div>
+                    <h3>FLEXMENU</h3>
+                    <p data-es="Carta digital con código QR para restaurantes, con platos en 3D. Tu cliente ve el plato en detalle antes de pedirlo." data-en="QR code digital menu for restaurants, with 3D dishes. Your guest sees each dish in detail before ordering.">Carta digital con código QR para restaurantes, con platos en 3D. Tu cliente ve el plato en detalle antes de pedirlo.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PRODUCTO EN ACCIÓN -->
-    <section id="demo">
-        <div class="wrap">
-            <div class="section-header">
-                <span class="section-label" data-es="Producto en acción" data-en="Product in action">Producto en acción</span>
-                <h2 class="section-title" data-es="Así se ve un cliente hablando con tu empresa" data-en="This is what a customer talking to your business looks like">Así se ve un cliente hablando con tu empresa</h2>
-                <p class="section-desc" data-es="Responde en segundos, sin guiones robóticos." data-en="Responds in seconds, no robotic scripts.">Responde en segundos, sin guiones robóticos.</p>
-            </div>
-            <div class="demo-grid reveal">
-                <div class="demo-card">
-                    <div class="demo-card-head">
-                        <span data-es="WhatsApp — FLEXAGENT" data-en="WhatsApp — FLEXAGENT">WhatsApp — FLEXAGENT</span>
-                        <span class="live" data-es="en línea" data-en="online">en línea</span>
-                    </div>
-                    <div class="chat-thread">
-                        <div class="chat-bubble in" data-es="Hola! vi que hacen mantención de aires acondicionados, cuánto sale para 2 equipos" data-en="Hi! I saw you do AC maintenance, how much for 2 units">Hola! vi que hacen mantención de aires acondicionados, cuánto sale para 2 equipos</div>
-                        <div class="chat-time">14:02</div>
-                        <div class="chat-bubble out" data-es="¡Hola! Para 2 equipos split la mantención sale $45.000 en total. ¿Te acomoda esta semana o la próxima?" data-en="Hi! For 2 split units, maintenance is $45,000 total. Does this week or next work for you?">¡Hola! Para 2 equipos split la mantención sale $45.000 en total. ¿Te acomoda esta semana o la próxima?</div>
-                        <div class="chat-time">14:02</div>
-                        <div class="chat-bubble in" data-es="Esta semana, el jueves en la tarde" data-en="This week, Thursday afternoon">Esta semana, el jueves en la tarde</div>
-                        <div class="chat-time">14:03</div>
-                        <div class="chat-bubble out" data-es="Perfecto, jueves 15:30 quedó agendado. Te llega la confirmación por WhatsApp ✓" data-en="Perfect, Thursday 3:30pm is booked. You'll get the confirmation by WhatsApp ✓">Perfecto, jueves 15:30 quedó agendado. Te llega la confirmación por WhatsApp ✓</div>
-                        <div class="chat-time">14:03</div>
-                    </div>
-                </div>
-            </div>
-            <div class="section-header" style="margin-top:3rem; margin-bottom:1.5rem;">
-                <span class="section-label" data-es="Se integra con lo que ya usas" data-en="Integrates with what you already use">Se integra con lo que ya usas</span>
-            </div>
-            <div class="integrations-strip reveal">
-                <span class="integration-badge">WhatsApp Business</span>
-                <span class="integration-badge">Google Calendar</span>
-                <span class="integration-badge">Meta Business</span>
-                <span class="integration-badge">WebPay</span>
-                <span class="integration-badge">Mercado Pago</span>
-                <span class="integration-badge">Claude (Anthropic)</span>
             </div>
         </div>
     </section>
@@ -1223,12 +1137,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- STATS -->
-    <section id="stats">
-        <div class="wrap">
             <div class="stats-grid reveal">
                 <div class="stat-card">
                     <div class="stat-num" data-target="40" data-prefix="+" data-suffix="%">0</div>
@@ -1243,8 +1151,11 @@
                     <div class="stat-label" data-es="Proyectos entregados con métricas definidas" data-en="Projects delivered with defined metrics">Proyectos entregados con métricas definidas</div>
                 </div>
             </div>
+            <div class="porque-cta"><a href="/roi/" target="_blank" rel="noopener noreferrer" class="btn btn-solid" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a></div>
         </div>
     </section>
+
+    <!-- STATS -->
 
     <!-- TESTIMONIOS -->
     <section id="testimonios">
@@ -1391,6 +1302,12 @@
             <a href="/terminos.html" data-es="Términos y Condiciones" data-en="Terms and Conditions">Términos y Condiciones</a>
         </div>
     </footer>
+
+    <a class="wa-flotante" href="https://wa.me/56985835922?text=Hola%20FlexPoint" target="_blank" rel="noopener noreferrer" aria-label="Contáctame por WhatsApp" data-evento="qr-contacto">
+        <img src="qr-contacto.svg" alt="Código QR de WhatsApp" width="92" height="92">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.3-1.1-.9 1a6 6 0 0 1-2.6-2.6l1-.9L10.600 7.5Z"/></svg>
+        <span data-es="Contáctame" data-en="Contact me">Contáctame</span>
+    </a>
 
     <script>
         /* ─── CALENDLY ─── */
