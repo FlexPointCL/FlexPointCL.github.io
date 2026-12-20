@@ -85,36 +85,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "SoftwareApplication",
-              "name": "FLEXLEY21",
-              "description": "Evalúa el cumplimiento de tu empresa con la Ley 21.719 de Protección de Datos Personales en 15 minutos. Obtén tu Compliance Score y un roadmap de remediación, gratis.",
-              "url": "https://flexley21.flexpoint.cl",
-              "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "es-CL",
-              "offers": { "@type": "Offer", "priceCurrency": "CLP", "availability": "https://schema.org/InStock" }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "SoftwareApplication",
               "name": "FLEXAGENT",
               "description": "Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7 con memoria real de cada cliente, sin costos por conversación de Meta.",
               "url": "https://flexagent.flexpoint.cl",
               "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "es-CL",
-              "offers": { "@type": "Offer", "priceCurrency": "CLP", "availability": "https://schema.org/InStock" }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "SoftwareApplication",
-              "name": "FUTURIA",
-              "description": "Orientación universitaria inteligente: test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes.",
-              "url": "https://futuria.flexpoint.cl",
-              "applicationCategory": "EducationApplication",
               "operatingSystem": "Web",
               "inLanguage": "es-CL",
               "offers": { "@type": "Offer", "priceCurrency": "CLP", "availability": "https://schema.org/InStock" }
@@ -520,7 +494,7 @@
         /* ─── PRODUCTOS (ficha técnica, grid estático) ─── */
         .productos-grid{
             display:grid;
-            grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+            grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
             gap:1px;
             background:var(--line);
             border:1px solid var(--line);
@@ -1008,30 +982,18 @@
             <div class="section-header">
                 <span class="section-label" data-es="Nuestras Apps" data-en="Our Apps">Nuestras Apps</span>
                 <h2 class="section-title" data-es="Un producto por cada fricción real de tu operación" data-en="One product for every real friction in your operation">Un producto por cada fricción real de tu operación</h2>
-                <p class="section-desc" data-es="Cuatro productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile." data-en="Four AI products built by FlexPoint, available today. Each one solves a concrete problem in your business operations in Chile.">Cuatro productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile.</p>
+                <p class="section-desc" data-es="Dos productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile." data-en="Two AI products built by FlexPoint, available today. Each one solves a concrete problem in your business operations in Chile.">Dos productos de inteligencia artificial construidos por FlexPoint, disponibles hoy. Cada uno resuelve un problema concreto de tu operación comercial en Chile.</p>
             </div>
             <div class="productos-grid">
                 <div class="producto-card">
-                    <svg class="producto-icon" viewBox="0 0 32 32"><path d="M6 22a10 10 0 1 1 20 0"/><path d="M16 22 21 13"/><circle cx="16" cy="22" r="1.3" fill="currentColor" stroke="none"/></svg>
-                    <div class="producto-code"><span data-es="CUMPLIMIENTO" data-en="COMPLIANCE">CUMPLIMIENTO</span><span>01</span></div>
-                    <h3>FLEXLEY21</h3>
-                    <p data-es="Evalúa el cumplimiento de tu empresa con la Ley 21.719 de Protección de Datos en 15 minutos. Compliance Score y roadmap de remediación, 100% gratis." data-en="Evaluate your company's compliance with Chile's Law 21.719 on Data Protection in 15 minutes. Compliance Score and remediation roadmap, 100% free.">Evalúa el cumplimiento de tu empresa con la Ley 21.719 de Protección de Datos en 15 minutos. Compliance Score y roadmap de remediación, 100% gratis.</p>
-                </div>
-                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><path d="M7 9h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 4v-4H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><circle cx="12.5" cy="14.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="19.5" cy="14.5" r="0.9" fill="currentColor" stroke="none"/></svg>
-                    <div class="producto-code"><span>WHATSAPP</span><span>02</span></div>
+                    <div class="producto-code"><span>WHATSAPP</span><span>01</span></div>
                     <h3>FLEXAGENT</h3>
                     <p data-es="Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7 con memoria real de cada cliente. Sin costos por conversación de Meta." data-en="AI agents that assist, quote, schedule and collect payments via WhatsApp 24/7 with real memory of each customer. No Meta conversation costs.">Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7 con memoria real de cada cliente. Sin costos por conversación de Meta.</p>
                 </div>
                 <div class="producto-card">
-                    <svg class="producto-icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3.6"/><path d="M16 4v3.4M16 24.6V28M4 16h3.4M24.6 16H28"/></svg>
-                    <div class="producto-code"><span data-es="EDUCACIÓN" data-en="EDUCATION">EDUCACIÓN</span><span>03</span></div>
-                    <h3>FUTURIA</h3>
-                    <p data-es="Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio." data-en="Vocational test, career compatibility and PAES admission simulator in under 60 seconds. Free for high school students.">Test vocacional, compatibilidad por carrera y simulador de ingreso PAES en menos de 60 segundos. Gratis para estudiantes de 3° y 4° medio.</p>
-                </div>
-                <div class="producto-card">
                     <svg class="producto-icon" viewBox="0 0 32 32"><path d="M9 4v24M6 4v7a3 3 0 0 0 6 0V4M23 28V4c-4 2-5 7-5 11h5"/></svg>
-                    <div class="producto-code"><span data-es="RESTAURANTES" data-en="RESTAURANTS">RESTAURANTES</span><span>04</span></div>
+                    <div class="producto-code"><span data-es="RESTAURANTES" data-en="RESTAURANTS">RESTAURANTES</span><span>02</span></div>
                     <h3>FLEXMENU</h3>
                     <p data-es="Carta digital con código QR para restaurantes, con platos en 3D. Tu cliente ve el plato en detalle antes de pedirlo." data-en="QR code digital menu for restaurants, with 3D dishes. Your guest sees each dish in detail before ordering.">Carta digital con código QR para restaurantes, con platos en 3D. Tu cliente ve el plato en detalle antes de pedirlo.</p>
                 </div>
