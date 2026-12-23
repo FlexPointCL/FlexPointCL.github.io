@@ -1042,18 +1042,19 @@
         .cta-alt{ margin-top:1.6rem; font-size:0.88rem; color:#AEB4A8; }
         .cta-alt a, .cta-link{ color:#7FC4A9; background:none; border:0; font:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:0; }
         /* ─── Cuestionario en pantalla completa ─── */
-        .dg{ position:fixed; inset:0; z-index:900; background:linear-gradient(165deg,#1E463A 0%,#14201B 80%); color:#EDEEE8; display:flex; flex-direction:column; overflow-y:auto; }
+        .dg{ position:fixed; inset:0; z-index:900; background:rgba(10,18,15,.68); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; padding:1rem; overflow-y:auto; }
+        .dg-win{ position:relative; width:100%; max-width:640px; max-height:calc(100dvh - 2rem); overflow-y:auto; background:linear-gradient(165deg,#1E463A 0%,#14201B 85%); color:#EDEEE8; border:1px solid rgba(255,255,255,.14); border-radius:20px; box-shadow:0 30px 80px rgba(0,0,0,.5); display:flex; flex-direction:column; }
         .dg[hidden]{ display:none; }
-        .dg-top{ display:flex; justify-content:space-between; align-items:center; padding:1.1rem clamp(1.25rem,4vw,3rem); }
+        .dg-top{ display:flex; justify-content:space-between; align-items:center; padding:1rem 1.4rem; }
         .dg-prog{ font:500 0.74rem var(--font-mono); letter-spacing:0.08em; text-transform:uppercase; color:#7FC4A9; }
         .dg-salir{ background:transparent; color:#CBD0C4; border:1px solid rgba(255,255,255,.3); border-radius:99px; padding:0.5em 1.2em; font:500 0.74rem var(--font-mono); text-transform:uppercase; letter-spacing:0.05em; cursor:pointer; }
         .dg-salir:hover{ background:rgba(255,255,255,.1); }
         .dg-barra{ height:3px; background:rgba(255,255,255,.12); }
         .dg-barra i{ display:block; height:100%; width:0; background:#7FC4A9; transition:width .3s; }
-        .dg-cuerpo{ width:100%; max-width:680px; margin:auto; padding:2rem clamp(1.25rem,4vw,2rem) 4rem; }
-        .dg-q{ font-size:clamp(1.7rem,4.2vw,2.6rem); line-height:1.15; color:#F6F7F2; margin-bottom:1.4rem; }
+        .dg-cuerpo{ width:100%; padding:1.6rem clamp(1.25rem,4vw,2.2rem) 2rem; }
+        .dg-q{ font-size:clamp(1.5rem,3.6vw,2.1rem); line-height:1.15; color:#F6F7F2; margin-bottom:1.4rem; }
         .dg-hint{ font-size:0.85rem; color:#AEB4A8; margin:-0.6rem 0 1.2rem; }
-        .dg-input{ width:100%; font:inherit; font-size:1.3rem; color:#F6F7F2; background:transparent; border:0; border-bottom:2px solid rgba(255,255,255,.35); padding:0.6rem 0; outline:none; border-radius:0; }
+        .dg-input{ width:100%; font:inherit; font-size:1.15rem; color:#F6F7F2; background:transparent; border:0; border-bottom:2px solid rgba(255,255,255,.35); padding:0.6rem 0; outline:none; border-radius:0; }
         .dg-input:focus{ border-bottom-color:#7FC4A9; }
         .dg-input::placeholder{ color:rgba(255,255,255,.4); }
         .dg-ops{ display:flex; flex-direction:column; gap:0.65rem; }
@@ -1066,6 +1067,10 @@
         .dg-final{ font-size:1.05rem; color:#CBD0C4; margin-bottom:1rem; }
         .dg-rec{ color:#7FC4A9; font-weight:600; text-underline-offset:3px; }
         .dg-nav-final{ margin:1.6rem 0 1.2rem; }
+        .dg-input.mal{ border-bottom-color:#F2B8A8; }
+        .dg-copia{ display:flex; gap:.6rem; align-items:flex-start; font-size:.9rem; color:#CBD0C4; margin-top:1.1rem; }
+        .dg-ok{ width:46px; height:46px; border-radius:50%; background:rgba(127,196,169,.2); color:#7FC4A9; display:grid; place-items:center; font-size:1.5rem; margin-bottom:1rem; }
+        .dg-hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
         .dg-nav-final .pill-line{ color:#F6F7F2; }
         body:has(#diagModal:not([hidden])) .wa-flotante{ display:none; }
     </style>
@@ -1322,7 +1327,7 @@
                     </div>
                 </div>
             </div>
-            <div class="porque-cta"><a href="roi/index.html" target="_blank" rel="noopener noreferrer" class="pill pill-solid" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a></div>
+            <div class="porque-cta"><a href="roi/index.html" class="pill pill-solid" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a></div>
         </div>
     </section>
 
@@ -1407,18 +1412,20 @@
 
     <!-- CUESTIONARIO DE DIAGNÓSTICO (pantalla encima) -->
     <div id="diagModal" class="dg" role="dialog" aria-modal="true" aria-labelledby="dgTitulo" hidden>
+      <div class="dg-win">
         <div class="dg-top">
             <span class="dg-prog" id="dgProg" aria-live="polite"></span>
             <button type="button" class="dg-salir" id="dgSalir" data-es="Salir" data-en="Exit">Salir</button>
         </div>
         <div class="dg-barra"><i id="dgBarra"></i></div>
         <div class="dg-cuerpo" id="dgCuerpo"></div>
+      </div>
     </div>
 
     <script>
         /* ─── CUESTIONARIO DE DIAGNÓSTICO: pantalla encima, una pregunta por vez ─── */
         (function () {
-            var WA = '56985835922', CAL = 'https://calendar.app.google/fqu3U8FbReQNwwWR6';
+            var ENDPOINT = '', WA = '56985835922', CAL = 'https://calendar.app.google/fqu3U8FbReQNwwWR6';
             var Q = [
                 { id: 'nombre', t: 'text', es: '¿Cómo te llamas?', en: 'What is your name?', ph: ['Escribe tu nombre…', 'Type your name…'] },
                 { id: 'empresa', t: 'text', es: '¿Cómo se llama tu empresa?', en: 'What is your company called?', ph: ['Nombre de tu empresa…', 'Your company name…'] },
@@ -1433,7 +1440,8 @@
                   o: [['Excel o Google Sheets', 'Excel or Google Sheets'], ['Un CRM', 'A CRM'], ['Un ERP', 'An ERP'], ['Un software propio', 'In-house software'], ['Ninguna todavía', 'None yet']] },
                 { id: 'objetivo', t: 'one', es: '¿Qué te gustaría lograr?', en: 'What would you like to achieve?',
                   o: [['Ahorrar horas de trabajo', 'Save working hours'], ['Vender más', 'Sell more'], ['Atender a mis clientes a toda hora', 'Serve my customers at all hours'], ['Tener la información ordenada', 'Have my information organized'], ['Aún no lo tengo claro', 'I am not sure yet']] },
-                { id: 'contacto', t: 'text', es: '¿A qué WhatsApp o correo te contactamos?', en: 'Which WhatsApp or email should we contact you on?', ph: ['+56 9 1234 5678 o tu@correo.cl', '+56 9 1234 5678 or you@email.com'] }
+                { id: 'whatsapp', t: 'tel', es: '¿Cuál es tu WhatsApp?', en: 'What is your WhatsApp number?', ph: ['+56 9 1234 5678', '+56 9 1234 5678'], hint: ['Celular chileno, para coordinar contigo', 'Chilean mobile number, so we can reach you'] },
+                { id: 'correo', t: 'email', es: '¿Cuál es tu correo electrónico?', en: 'What is your email address?', ph: ['tu@correo.cl', 'you@email.com'], hint: ['Te enviaremos una copia de tus respuestas', 'We will send you a copy of your answers'] }
             ];
             var SRV = { 'srv-procesos': ['Automatización de procesos', 'Process automation'], 'srv-agentes': ['Agentes de IA', 'AI agents'], 'srv-datos': ['Datos y paneles', 'Data and dashboards'], 'srv-software': ['Software y apps a medida', 'Custom software and apps'], 'srv-diagnostico': ['Diagnóstico y hoja de ruta', 'Diagnosis and roadmap'] };
             var modal = document.getElementById('diagModal'), cuerpo = document.getElementById('dgCuerpo'), prog = document.getElementById('dgProg'), barra = document.getElementById('dgBarra');
@@ -1452,11 +1460,20 @@
                 modal.hidden = true; document.documentElement.style.overflow = '';
                 if (volverA && volverA.focus) volverA.focus();
             }
-            function valido(q) {
+            function normTel(v) { var d = String(v || '').replace(/[\s().-]/g, ''); if (/^(\+?56)?9\d{8}$/.test(d)) { d = d.replace(/^\+/, ''); if (d.length === 9) d = '56' + d; return '+' + d; } return ''; }
+            function validar(q) {
                 var v = resp[q.id];
-                if (q.t === 'text') return !!(v && v.trim());
-                if (q.t === 'one') return !!v;
-                return !!(v && v.length);
+                if (q.t === 'text') {
+                    v = (v || '').trim(); resp[q.id] = v;
+                    var min = q.id === 'rubro' ? 3 : 2;
+                    if (v.length < min || !/[A-Za-zÁÉÍÓÚÑáéíóúñÜü]/.test(v)) return L() ? 'Please write at least ' + min + ' letters.' : 'Escribe al menos ' + min + ' letras.';
+                    if (q.id === 'nombre' && /\d/.test(v)) return L() ? 'The name should not contain numbers.' : 'El nombre no debe llevar números.';
+                    return '';
+                }
+                if (q.t === 'tel') { var t = normTel(v); if (!t) return L() ? 'Enter a valid Chilean mobile, e.g. +56 9 1234 5678.' : 'Ingresa un celular chileno válido, por ejemplo +56 9 1234 5678.'; resp[q.id] = t; return ''; }
+                if (q.t === 'email') { v = (v || '').trim().toLowerCase(); resp[q.id] = v; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.length > 120) return L() ? 'Enter a valid email, e.g. you@email.com.' : 'Ingresa un correo válido, por ejemplo tu@correo.cl.'; return ''; }
+                if (q.t === 'one') return v ? '' : (L() ? 'Pick an option to continue.' : 'Elige una opción para continuar.');
+                return (v && v.length) ? '' : (L() ? 'Pick at least one option.' : 'Elige al menos una opción.');
             }
             function pintar() {
                 var q = Q[paso], n = Q.length, h = '';
@@ -1464,8 +1481,8 @@
                 barra.style.width = ((paso + 1) / n * 100) + '%';
                 h += '<h2 id="dgTitulo" class="dg-q">' + esc(tx([q.es, q.en])) + '</h2>';
                 if (q.hint) h += '<p class="dg-hint">' + esc(tx(q.hint)) + '</p>';
-                if (q.t === 'text') {
-                    h += '<input class="dg-input" id="dgInput" type="text" maxlength="120" autocomplete="off" placeholder="' + esc(tx(q.ph)) + '" value="' + esc(resp[q.id] || '') + '">';
+                if (q.t === 'text' || q.t === 'tel' || q.t === 'email') {
+                    h += '<input class="dg-input" id="dgInput" type="' + (q.t === 'text' ? 'text' : q.t) + '"' + (q.t === 'tel' ? ' inputmode="tel" autocomplete="tel"' : q.t === 'email' ? ' inputmode="email" autocomplete="email"' : '') + ' maxlength="120" autocomplete="off" placeholder="' + esc(tx(q.ph)) + '" value="' + esc(resp[q.id] || '') + '">';
                 } else {
                     h += '<div class="dg-ops" role="group">';
                     q.o.forEach(function (o, i) {
@@ -1478,34 +1495,52 @@
                 h += '<div class="dg-nav"><button type="button" class="dg-atras" id="dgAtras"' + (paso === 0 ? ' hidden' : '') + '>' + (L() ? 'Back' : 'Atrás') + '</button>' +
                      '<button type="button" class="pill pill-mint" id="dgSig">' + (paso === n - 1 ? (L() ? 'Finish' : 'Terminar') : (L() ? 'Continue' : 'Continuar')) + '</button></div>';
                 cuerpo.innerHTML = h;
-                var inp = document.getElementById('dgInput'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } else cuerpo.querySelector('.dg-op').focus({ preventScroll: true });
+                var inp = document.getElementById('dgInput'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (x) {} } else cuerpo.querySelector('.dg-op').focus({ preventScroll: true });
             }
             function leerTexto() { var inp = document.getElementById('dgInput'); if (inp) resp[Q[paso].id] = inp.value; }
             function siguiente() {
                 leerTexto(); var q = Q[paso];
-                if (!valido(q)) { document.getElementById('dgErr').textContent = q.t === 'text' ? (L() ? 'Write something to continue.' : 'Escribe algo para continuar.') : (L() ? 'Pick an option to continue.' : 'Elige una opción para continuar.'); return; }
+                var m = validar(q); if (m) { document.getElementById('dgErr').textContent = m; var ii = document.getElementById('dgInput'); if (ii) { ii.classList.add('mal'); ii.focus(); } return; }
                 if (paso === Q.length - 1) return final();
                 paso++; pintar();
             }
-            function final() {
-                prog.textContent = L() ? 'Done' : 'Listo'; barra.style.width = '100%';
+            function recomendar() {
                 var cuenta = {}, orden = [];
                 (resp.tiempo || []).forEach(function (t) { Q[4].o.forEach(function (o) { if (o[0] === t) { if (!cuenta[o[2]]) { cuenta[o[2]] = 0; orden.push(o[2]); } cuenta[o[2]]++; } }); });
                 orden.sort(function (x, y) { return cuenta[y] - cuenta[x]; });
-                var rec = orden.slice(0, 2);
-                var lista = rec.map(function (k) { return '<a href="#' + k + '" class="dg-rec">' + esc(tx(SRV[k])) + '</a>'; }).join(L() ? ' and ' : ' y ');
-                var lin = ['Hola FlexPoint, quiero un diagnóstico gratuito.'];
-                Q.forEach(function (q) { var v = resp[q.id]; lin.push(q.es + ' ' + (Array.isArray(v) ? v.join(', ') : v)); });
-                var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lin.join('\n'));
-                cuerpo.innerHTML = '<h2 id="dgTitulo" class="dg-q">' + (L() ? 'Thank you, ' : 'Gracias, ') + esc((resp.nombre || '').split(' ')[0]) + '</h2>' +
-                    '<p class="dg-final">' + (L() ? 'From what you tell us, we would start with: ' : 'Por lo que nos cuentas, empezaríamos por: ') + lista + '. ' + (L() ? 'In the diagnosis we refine it with you.' : 'En el diagnóstico lo afinamos contigo.') + '</p>' +
-                    '<p class="dg-final">' + (L() ? 'Send us your answers on WhatsApp and a person on the team will contact you.' : 'Envíanos tus respuestas por WhatsApp y una persona del equipo te contactará.') + '</p>' +
-                    '<div class="dg-nav dg-nav-final"><a class="pill pill-mint" id="dgWa" href="' + url + '" target="_blank" rel="noopener noreferrer">' + (L() ? 'Send via WhatsApp' : 'Enviar por WhatsApp') + '</a>' +
-                    '<a class="pill pill-line" href="' + CAL + '" target="_blank" rel="noopener noreferrer">' + (L() ? 'Book a meeting' : 'Agendar reunión') + '</a></div>' +
-                    '<p class="dg-hint">' + (L() ? 'This site does not store your answers: they are sent only when you send them on WhatsApp.' : 'Este sitio no guarda tus respuestas: se envían solo cuando las mandas por WhatsApp.') + '</p>';
+                return orden.slice(0, 2);
+            }
+            function final() {
+                prog.textContent = L() ? 'Sending…' : 'Enviando…'; barra.style.width = '100%';
+                cuerpo.innerHTML = '<h2 id="dgTitulo" class="dg-q">' + (L() ? 'Sending your answers…' : 'Enviando tus respuestas…') + '</h2>';
+                var datos = { idioma: L() ? 'en' : 'es', recomendacion: recomendar().map(function (k) { return SRV[k][0]; }), respuestas: {} };
+                Q.forEach(function (q) { datos.respuestas[q.id] = { pregunta: q.es, respuesta: resp[q.id] }; });
+                datos.web = 'flexpoint.cl';
+                enviar(datos).then(exito, fallo);
+            }
+            function enviar(datos) {
+                if (!ENDPOINT) return Promise.reject(new Error('sin-endpoint'));
+                return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) })
+                    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json().catch(function () { return {}; }); });
+            }
+            function exito() {
+                prog.textContent = L() ? 'Done' : 'Listo';
+                var lista = recomendar().map(function (k) { return '<a href="#' + k + '" class="dg-rec">' + esc(tx(SRV[k])) + '</a>'; }).join(L() ? ' and ' : ' y ');
+                cuerpo.innerHTML = '<div class="dg-ok" aria-hidden="true">✓</div><h2 id="dgTitulo" class="dg-q">' + (L() ? 'Your answers were sent, ' : 'Tus respuestas fueron enviadas, ') + esc((resp.nombre || '').split(' ')[0]) + '</h2>' +
+                    '<p class="dg-final">' + (L() ? 'A person on the team will contact you soon. From what you tell us, we would start with: ' : 'Una persona del equipo te contactará pronto. Por lo que nos cuentas, empezaríamos por: ') + lista + '.</p>' +
+                    '<p class="dg-copia"><span aria-hidden="true">✉</span><span>' + (L() ? 'We also sent a copy to ' : 'También te enviamos una copia a ') + '<strong>' + esc(resp.correo) + '</strong>.</span></p>' +
+                    '<div class="dg-nav dg-nav-final"><button type="button" class="pill pill-mint" id="dgCerrar">' + (L() ? 'Close' : 'Cerrar') + '</button>' +
+                    '<a class="pill pill-line" href="' + CAL + '" target="_blank" rel="noopener noreferrer">' + (L() ? 'Book a meeting' : 'Agendar reunión') + '</a></div>';
                 if (window.gtag) gtag('event', 'diagnostico_completo');
-                document.getElementById('dgWa').focus();
-                cuerpo.querySelectorAll('.dg-rec').forEach(function (r) { r.addEventListener('click', function () { cerrar(); }); });
+                document.getElementById('dgCerrar').addEventListener('click', cerrar);
+                cuerpo.querySelectorAll('.dg-rec').forEach(function (r) { r.addEventListener('click', cerrar); });
+            }
+            function fallo() {
+                prog.textContent = L() ? 'Error' : 'Error';
+                cuerpo.innerHTML = '<h2 id="dgTitulo" class="dg-q">' + (L() ? 'We could not send your answers' : 'No pudimos enviar tus respuestas') + '</h2>' +
+                    '<p class="dg-final">' + (L() ? 'Your connection may have failed. Try again, or write to us directly at hola@flexpoint.cl.' : 'Puede ser un problema de conexión. Intenta de nuevo o escríbenos directo a hola@flexpoint.cl.') + '</p>' +
+                    '<div class="dg-nav dg-nav-final"><button type="button" class="pill pill-mint" id="dgReintentar">' + (L() ? 'Try again' : 'Reintentar') + '</button></div>';
+                document.getElementById('dgReintentar').addEventListener('click', final);
             }
             cuerpo.addEventListener('click', function (e) {
                 var t = e.target;
