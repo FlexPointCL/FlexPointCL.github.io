@@ -4,30 +4,17 @@
 
 ## Qué hace FlexPoint
 
-FlexPoint desarrolla y opera un ecosistema de productos de inteligencia artificial para empresas en Chile:
+FlexPoint diseña soluciones de inteligencia artificial y automatización para empresas en Chile, con foco en ahorrar horas, vender más y escalar:
 
-- **FLEXAGENT**: Agentes de IA que atienden, cotizan, agendan y cobran por WhatsApp 24/7, con memoria real de cada cliente y sin costos por conversación de Meta Business.
-- **FLEXMENU**: Carta digital con código QR, platos en 3D para restaurantes.
-
-## Servicios a medida
-
-- Agentes IA conversacionales para WhatsApp, web y telefónico
-- Calculadoras de ROI interactivas para prospección B2B
-- Automatización de procesos con flujos inteligentes
-- Dashboards y Business Intelligence en tiempo real
-- Integraciones entre CRM, ERP, WhatsApp y plataformas de pago
-- Desarrollo de software a medida para operaciones internas
+- **Automatización de procesos**: captación y seguimiento de leads, informes automáticos, conexión entre herramientas (CRM, correo, planillas) y flujos a medida.
+- **Agentes de IA**: atención 24/7, agentes para WhatsApp que atienden, cotizan, agendan y cobran, y agentes de voz para teléfono.
+- **Software y apps a medida**: plataformas web, apps internas, integraciones y APIs, y cartas digitales con QR y platos en 3D para restaurantes.
+- **Datos y paneles**: dashboards en tiempo real, informes automáticos y calculadoras de ROI.
+- **Diagnóstico y hoja de ruta**: diagnóstico gratuito, priorización por retorno y acompañamiento continuo.
 
 ## Industrias objetivo
 
 Inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en Chile.
-
-## Resultados comprobados
-
-- +40% reducción promedio en tiempos operacionales
-- +3x mayor velocidad de conversión de prospectos
-- Disponibilidad 24/7 de agentes de IA desplegados
-- 100% de proyectos entregados con métricas definidas
 
 ## Contacto
 
@@ -36,10 +23,6 @@ Inmobiliarias, centros de salud, retail, educación, seguros y empresas B2B en C
 - Email: hola@flexpoint.cl
 - Agendar reunión: https://calendar.app.google/fqu3U8FbReQNwwWR6
 - Calculadora ROI: https://flexpointcl.github.io/roi
-
-## Aplicaciones
-
-- FLEXAGENT: https://flexagent.flexpoint.cl
 
 ## Legal
 
