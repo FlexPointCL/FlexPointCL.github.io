@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4: se carga solo con consentimiento (cookies.js) -->
-    <script src="/cookies.js"></script>
+    <script src="cookies.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inteligencia Artificial para Empresas en Chile | FlexPoint — IA, WhatsApp y Automatización</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -1041,6 +1041,33 @@
         .diag-form .form-nota{ color:var(--ink-faint) !important; }
         .cta-alt{ margin-top:1.6rem; font-size:0.88rem; color:#AEB4A8; }
         .cta-alt a, .cta-link{ color:#7FC4A9; background:none; border:0; font:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:0; }
+        /* ─── Cuestionario en pantalla completa ─── */
+        .dg{ position:fixed; inset:0; z-index:900; background:linear-gradient(165deg,#1E463A 0%,#14201B 80%); color:#EDEEE8; display:flex; flex-direction:column; overflow-y:auto; }
+        .dg[hidden]{ display:none; }
+        .dg-top{ display:flex; justify-content:space-between; align-items:center; padding:1.1rem clamp(1.25rem,4vw,3rem); }
+        .dg-prog{ font:500 0.74rem var(--font-mono); letter-spacing:0.08em; text-transform:uppercase; color:#7FC4A9; }
+        .dg-salir{ background:transparent; color:#CBD0C4; border:1px solid rgba(255,255,255,.3); border-radius:99px; padding:0.5em 1.2em; font:500 0.74rem var(--font-mono); text-transform:uppercase; letter-spacing:0.05em; cursor:pointer; }
+        .dg-salir:hover{ background:rgba(255,255,255,.1); }
+        .dg-barra{ height:3px; background:rgba(255,255,255,.12); }
+        .dg-barra i{ display:block; height:100%; width:0; background:#7FC4A9; transition:width .3s; }
+        .dg-cuerpo{ width:100%; max-width:680px; margin:auto; padding:2rem clamp(1.25rem,4vw,2rem) 4rem; }
+        .dg-q{ font-size:clamp(1.7rem,4.2vw,2.6rem); line-height:1.15; color:#F6F7F2; margin-bottom:1.4rem; }
+        .dg-hint{ font-size:0.85rem; color:#AEB4A8; margin:-0.6rem 0 1.2rem; }
+        .dg-input{ width:100%; font:inherit; font-size:1.3rem; color:#F6F7F2; background:transparent; border:0; border-bottom:2px solid rgba(255,255,255,.35); padding:0.6rem 0; outline:none; border-radius:0; }
+        .dg-input:focus{ border-bottom-color:#7FC4A9; }
+        .dg-input::placeholder{ color:rgba(255,255,255,.4); }
+        .dg-ops{ display:flex; flex-direction:column; gap:0.65rem; }
+        .dg-op{ text-align:left; font:inherit; font-size:1.02rem; color:#F6F7F2; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:0.9rem 1.1rem; cursor:pointer; transition:background .15s, border-color .15s; }
+        .dg-op:hover{ background:rgba(255,255,255,.12); }
+        .dg-op[aria-pressed="true"]{ background:rgba(127,196,169,.22); border-color:#7FC4A9; }
+        .dg-err{ min-height:1.3rem; margin:0.9rem 0 0; font-size:0.85rem; color:#F2B8A8; }
+        .dg-nav{ display:flex; align-items:center; gap:1rem; margin-top:0.8rem; flex-wrap:wrap; }
+        .dg-atras{ background:none; border:0; color:#CBD0C4; font:inherit; font-size:0.92rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+        .dg-final{ font-size:1.05rem; color:#CBD0C4; margin-bottom:1rem; }
+        .dg-rec{ color:#7FC4A9; font-weight:600; text-underline-offset:3px; }
+        .dg-nav-final{ margin:1.6rem 0 1.2rem; }
+        .dg-nav-final .pill-line{ color:#F6F7F2; }
+        body:has(#diagModal:not([hidden])) .wa-flotante{ display:none; }
     </style>
 </head>
 <body>
@@ -1166,7 +1193,6 @@
                         <span class="tel" aria-hidden="true">📞</span>
                         <span><span class="t1" data-es="Haz que MARÍA te llame" data-en="Let MARÍA call you">Haz que MARÍA te llame</span><span class="t2" data-es="Gratis · 2 minutos · por WhatsApp" data-en="Free · 2 minutes · via WhatsApp">Gratis · 2 minutos · por WhatsApp</span></span>
                     </a>
-                    <p class="maria-nota" data-es="Llamada gratis de máximo 2 minutos, solo a celulares de Chile." data-en="Free call of 2 minutes at most, Chilean mobiles only.">Llamada gratis de máximo 2 minutos, solo a celulares de Chile.</p>
                 </div>
                 <div class="signal-panel" aria-label="Ejemplo de llamada con MARÍA">
                 <div class="signal-panel-head">
@@ -1296,7 +1322,7 @@
                     </div>
                 </div>
             </div>
-            <div class="porque-cta"><a href="/roi/" target="_blank" rel="noopener noreferrer" class="pill pill-solid" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a></div>
+            <div class="porque-cta"><a href="roi/index.html" target="_blank" rel="noopener noreferrer" class="pill pill-solid" data-es="Calcular mi ahorro automatizando" data-en="Calculate my automation savings">Calcular mi ahorro automatizando</a></div>
         </div>
     </section>
 
@@ -1311,6 +1337,40 @@
                 <span class="section-label" data-es="Dudas frecuentes" data-en="Frequently asked questions">Dudas frecuentes</span>
                 <h2 class="section-title"><span data-es="Lo que todos preguntan" data-en="What everyone asks">Lo que todos preguntan</span> <span class="acento" data-es="antes de empezar" data-en="before starting">antes de empezar</span></h2>
             </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿Qué hace FlexPoint exactamente?" data-en="What does FlexPoint do exactly?">¿Qué hace FlexPoint exactamente?</summary>
+                    <div class="faq-answer" data-es="FlexPoint es una empresa chilena que diseña automatizaciones, agentes de IA, software a medida y paneles de datos para que tu empresa ahorre horas, venda más y crezca sin aumentar el equipo." data-en="FlexPoint is a Chilean company that designs automations, AI agents, custom software and dashboards so your company saves hours, sells more and grows without adding headcount.">FlexPoint es una empresa chilena que diseña automatizaciones, agentes de IA, software a medida y paneles de datos para que tu empresa ahorre horas, venda más y crezca sin aumentar el equipo.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿Cuánto cuesta un proyecto de automatización o IA?" data-en="How much does an automation or AI project cost?">¿Cuánto cuesta un proyecto de automatización o IA?</summary>
+                    <div class="faq-answer" data-es="Depende del alcance, por eso el primer paso es un diagnóstico gratuito. Los proyectos a medida se cotizan según su complejidad, y algunas herramientas, como la calculadora de ahorro, son gratuitas." data-en="It depends on the scope, which is why the first step is a free diagnosis. Custom projects are quoted by complexity, and some tools, such as the savings calculator, are free.">Depende del alcance, por eso el primer paso es un diagnóstico gratuito. Los proyectos a medida se cotizan según su complejidad, y algunas herramientas, como la calculadora de ahorro, son gratuitas.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿Cuánto tiempo tarda la implementación?" data-en="How long does implementation take?">¿Cuánto tiempo tarda la implementación?</summary>
+                    <div class="faq-answer" data-es="Depende de la solución. Las herramientas listas se implementan tras una demo, normalmente en pocos días. Los proyectos de automatización a medida o los dashboards personalizados toman entre 1 y 3 semanas según su complejidad." data-en="It depends on the solution. Ready-made tools are implemented after a demo, usually within a few days. Custom automation projects or personalized dashboards take between 1 and 3 weeks depending on complexity.">Depende de la solución. Las herramientas listas se implementan tras una demo, normalmente en pocos días. Los proyectos de automatización a medida o los dashboards personalizados toman entre 1 y 3 semanas según su complejidad.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="Mi equipo no es técnico, ¿sirve para nosotros?" data-en="My team is not technical. Is this for us?">Mi equipo no es técnico, ¿sirve para nosotros?</summary>
+                    <div class="faq-answer" data-es="Sí. Nos encargamos de la parte técnica: tú nos cuentas cómo trabajas y nosotros te explicamos cada paso con claridad." data-en="Yes. We take care of the technical side: you tell us how you work and we explain each step clearly.">Sí. Nos encargamos de la parte técnica: tú nos cuentas cómo trabajas y nosotros te explicamos cada paso con claridad.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="Ya usamos herramientas (Excel, WhatsApp, un CRM…). ¿Hay que cambiarlo todo?" data-en="We already use tools (Excel, WhatsApp, a CRM…). Do we have to change everything?">Ya usamos herramientas (Excel, WhatsApp, un CRM…). ¿Hay que cambiarlo todo?</summary>
+                    <div class="faq-answer" data-es="No. Nos conectamos a lo que ya usas, como WhatsApp, correo, planillas, CRM o ERP, para que la información fluya sin trabajo manual entre sistemas." data-en="No. We connect to what you already use, such as WhatsApp, email, spreadsheets, CRM or ERP, so information flows without manual work between systems.">No. Nos conectamos a lo que ya usas, como WhatsApp, correo, planillas, CRM o ERP, para que la información fluya sin trabajo manual entre sistemas.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿Qué pasa con los datos de mi empresa?" data-en="What happens to my company’s data?">¿Qué pasa con los datos de mi empresa?</summary>
+                    <div class="faq-answer" data-es="Los tratamos conforme a la Ley 21.719 de Protección de Datos Personales y solo para prestar el servicio. Puedes revisar el detalle en nuestra Política de Privacidad." data-en="We handle them in accordance with Chile’s Law 21.719 on Personal Data Protection and only to provide the service. You can read the details in our Privacy Policy.">Los tratamos conforme a la Ley 21.719 de Protección de Datos Personales y solo para prestar el servicio. Puedes revisar el detalle en nuestra Política de Privacidad.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿Y después de la entrega?" data-en="And after delivery?">¿Y después de la entrega?</summary>
+                    <div class="faq-answer" data-es="Seguimos a tu lado: medimos los resultados, ajustamos lo que haga falta y ampliamos la solución cuando tu negocio lo necesite. Hay soporte en horario hábil por WhatsApp y reuniones por video." data-en="We stay by your side: we measure results, adjust what is needed and expand the solution when your business needs it. Support is available during business hours via WhatsApp and video meetings.">Seguimos a tu lado: medimos los resultados, ajustamos lo que haga falta y ampliamos la solución cuando tu negocio lo necesite. Hay soporte en horario hábil por WhatsApp y reuniones por video.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" data-es="¿En qué industrias funciona mejor FlexPoint?" data-en="In which industries does FlexPoint work best?">¿En qué industrias funciona mejor FlexPoint?</summary>
+                    <div class="faq-answer" data-es="Nuestras soluciones están pensadas para inmobiliarias, centros de salud, retail, educación, seguros, restaurantes y empresas B2B en Chile. Cualquier negocio con prospectos, clientes recurrentes o procesos repetitivos puede beneficiarse." data-en="Our solutions are designed for real estate, health centers, retail, education, insurance, restaurants and B2B companies in Chile. Any business with prospects, recurring customers or repetitive processes can benefit.">Nuestras soluciones están pensadas para inmobiliarias, centros de salud, retail, educación, seguros, restaurantes y empresas B2B en Chile. Cualquier negocio con prospectos, clientes recurrentes o procesos repetitivos puede beneficiarse.</div>
+                </details>
+            </div>
         </div>
     </section>
     <!-- HABLEMOS -->
@@ -1318,17 +1378,7 @@
         <div class="wrap">
             <h2 class="cta-title"><span data-es="¿Quieres hacer crecer tu negocio?" data-en="Do you want to grow your business?">¿Quieres hacer crecer tu negocio?</span> <span class="acento" data-es="Hablemos." data-en="Let’s talk.">Hablemos.</span></h2>
             <p class="cta-desc" data-es="El primer paso es el diagnóstico gratuito: 2 minutos para contarnos cómo trabajas, y una persona del equipo te contacta para analizar qué automatizaríamos primero y qué ganaría tu negocio con ello." data-en="The first step is the free diagnosis: 2 minutes to tell us how you work, and a person on the team contacts you to analyze what we would automate first and what your business would gain from it.">El primer paso es el diagnóstico gratuito: 2 minutos para contarnos cómo trabajas, y una persona del equipo te contacta para analizar qué automatizaríamos primero y qué ganaría tu negocio con ello.</p>
-            <details class="diag-form" id="diagForm">
-                <summary class="pill pill-white" data-es="Empezar mi diagnóstico gratuito" data-en="Start my free diagnosis">Empezar mi diagnóstico gratuito</summary>
-                <form id="formDiagnostico" onsubmit="return enviarDiagnostico(event)">
-                    <label><span data-es="Tu nombre" data-en="Your name">Tu nombre</span><input name="nombre" required autocomplete="name" maxlength="80"></label>
-                    <label><span data-es="Empresa" data-en="Company">Empresa</span><input name="empresa" required autocomplete="organization" maxlength="80"></label>
-                    <label><span data-es="Rubro" data-en="Industry">Rubro</span><input name="rubro" required maxlength="80"></label>
-                    <label><span data-es="¿Qué te quita más tiempo hoy?" data-en="What takes up most of your time today?">¿Qué te quita más tiempo hoy?</span><textarea name="tiempo" required rows="3" maxlength="400"></textarea></label>
-                    <button type="submit" class="pill pill-solid" data-es="Enviar por WhatsApp" data-en="Send via WhatsApp">Enviar por WhatsApp</button>
-                    <p class="form-nota" data-es="Al enviar se abre WhatsApp con tu mensaje listo. Este sitio no guarda lo que escribes." data-en="On submit, WhatsApp opens with your message ready. This site does not store what you write.">Al enviar se abre WhatsApp con tu mensaje listo. Este sitio no guarda lo que escribes.</p>
-                </form>
-            </details>
+            <a href="#diagnostico" class="pill pill-white" data-abrir-diagnostico data-es="Empezar mi diagnóstico gratuito" data-en="Start my free diagnosis">Empezar mi diagnóstico gratuito</a>
             <p class="cta-alt"><button type="button" onclick="openCalendly()" class="cta-link" data-es="Prefiero agendar una reunión" data-en="I prefer to book a meeting">Prefiero agendar una reunión</button> · <a href="https://wa.me/56985835922?text=Hola%20FlexPoint,%20quiero%20un%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener noreferrer" data-es="Hablar por WhatsApp" data-en="Chat on WhatsApp">Hablar por WhatsApp</a></p>
         </div>
     </section>
@@ -1343,8 +1393,8 @@
             <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
             <a href="#porque" data-es="Nosotros" data-en="About">Nosotros</a>
             <a href="https://wa.me/56985835922" data-es="Contacto" data-en="Contact">Contacto</a>
-            <a href="/privacidad.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a>
-            <a href="/terminos.html" data-es="Términos y Condiciones" data-en="Terms and Conditions">Términos y Condiciones</a>
+            <a href="privacidad.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a>
+            <a href="terminos.html" data-es="Términos y Condiciones" data-en="Terms and Conditions">Términos y Condiciones</a>
             <a href="#" onclick="cambiarCookies(); return false;">Cookies</a>
         </div>
     </footer>
@@ -1355,22 +1405,125 @@
         <span data-es="Hablemos" data-en="Let’s talk">Hablemos</span>
     </a>
 
-    <script>
-        /* ─── FORMULARIO DE DIAGNÓSTICO (abre WhatsApp, no guarda datos) ─── */
-        function enviarDiagnostico(e) {
-            e.preventDefault();
-            var f = e.target;
-            var v = function (n) { return (f.elements[n].value || '').trim(); };
-            var msg = 'Hola FlexPoint, quiero un diagnóstico gratuito.\nNombre: ' + v('nombre') +
-                '\nEmpresa: ' + v('empresa') + '\nRubro: ' + v('rubro') +
-                '\nLo que más tiempo me quita: ' + v('tiempo');
-            window.open('https://wa.me/56985835922?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-            return false;
-        }
+    <!-- CUESTIONARIO DE DIAGNÓSTICO (pantalla encima) -->
+    <div id="diagModal" class="dg" role="dialog" aria-modal="true" aria-labelledby="dgTitulo" hidden>
+        <div class="dg-top">
+            <span class="dg-prog" id="dgProg" aria-live="polite"></span>
+            <button type="button" class="dg-salir" id="dgSalir" data-es="Salir" data-en="Exit">Salir</button>
+        </div>
+        <div class="dg-barra"><i id="dgBarra"></i></div>
+        <div class="dg-cuerpo" id="dgCuerpo"></div>
+    </div>
 
-        document.querySelectorAll('a[href="#diagnostico"]').forEach(function (l) {
-            l.addEventListener('click', function () { var d = document.getElementById('diagForm'); if (d) d.open = true; });
-        });
+    <script>
+        /* ─── CUESTIONARIO DE DIAGNÓSTICO: pantalla encima, una pregunta por vez ─── */
+        (function () {
+            var WA = '56985835922', CAL = 'https://calendar.app.google/fqu3U8FbReQNwwWR6';
+            var Q = [
+                { id: 'nombre', t: 'text', es: '¿Cómo te llamas?', en: 'What is your name?', ph: ['Escribe tu nombre…', 'Type your name…'] },
+                { id: 'empresa', t: 'text', es: '¿Cómo se llama tu empresa?', en: 'What is your company called?', ph: ['Nombre de tu empresa…', 'Your company name…'] },
+                { id: 'rubro', t: 'text', es: '¿A qué se dedica tu empresa?', en: 'What does your company do?', ph: ['Por ejemplo: clínica dental, inmobiliaria, restaurante…', 'For example: dental clinic, real estate, restaurant…'] },
+                { id: 'tamano', t: 'one', es: '¿Cuántas personas trabajan en tu empresa?', en: 'How many people work at your company?',
+                  o: [['Solo yo', 'Just me'], ['2 a 5 personas', '2 to 5 people'], ['6 a 20 personas', '6 to 20 people'], ['21 a 50 personas', '21 to 50 people'], ['Más de 50 personas', 'More than 50 people']] },
+                { id: 'tiempo', t: 'multi', es: '¿Qué te quita más tiempo hoy?', en: 'What takes up most of your time today?', hint: ['Puedes elegir varias', 'You can pick several'],
+                  o: [['Responder consultas de clientes', 'Answering customer inquiries', 'srv-agentes'], ['Seguimiento de ventas y prospectos', 'Sales and lead follow-up', 'srv-procesos'], ['Armar informes y planillas', 'Building reports and spreadsheets', 'srv-datos'], ['Cotizaciones y facturación', 'Quotes and invoicing', 'srv-procesos'], ['Coordinar agendas y citas', 'Scheduling appointments', 'srv-agentes'], ['Otra cosa', 'Something else', 'srv-diagnostico']] },
+                { id: 'canales', t: 'multi', es: '¿Por qué canales hablas con tus clientes?', en: 'Which channels do you use to talk to your customers?', hint: ['Puedes elegir varios', 'You can pick several'],
+                  o: [['WhatsApp', 'WhatsApp'], ['Teléfono', 'Phone'], ['Correo electrónico', 'Email'], ['Instagram y redes sociales', 'Instagram and social media'], ['Sitio web', 'Website'], ['Presencial', 'In person']] },
+                { id: 'herramientas', t: 'multi', es: '¿Qué herramientas usas hoy?', en: 'Which tools do you use today?', hint: ['Puedes elegir varias', 'You can pick several'],
+                  o: [['Excel o Google Sheets', 'Excel or Google Sheets'], ['Un CRM', 'A CRM'], ['Un ERP', 'An ERP'], ['Un software propio', 'In-house software'], ['Ninguna todavía', 'None yet']] },
+                { id: 'objetivo', t: 'one', es: '¿Qué te gustaría lograr?', en: 'What would you like to achieve?',
+                  o: [['Ahorrar horas de trabajo', 'Save working hours'], ['Vender más', 'Sell more'], ['Atender a mis clientes a toda hora', 'Serve my customers at all hours'], ['Tener la información ordenada', 'Have my information organized'], ['Aún no lo tengo claro', 'I am not sure yet']] },
+                { id: 'contacto', t: 'text', es: '¿A qué WhatsApp o correo te contactamos?', en: 'Which WhatsApp or email should we contact you on?', ph: ['+56 9 1234 5678 o tu@correo.cl', '+56 9 1234 5678 or you@email.com'] }
+            ];
+            var SRV = { 'srv-procesos': ['Automatización de procesos', 'Process automation'], 'srv-agentes': ['Agentes de IA', 'AI agents'], 'srv-datos': ['Datos y paneles', 'Data and dashboards'], 'srv-software': ['Software y apps a medida', 'Custom software and apps'], 'srv-diagnostico': ['Diagnóstico y hoja de ruta', 'Diagnosis and roadmap'] };
+            var modal = document.getElementById('diagModal'), cuerpo = document.getElementById('dgCuerpo'), prog = document.getElementById('dgProg'), barra = document.getElementById('dgBarra');
+            var paso = 0, resp = {}, volverA = null;
+            var L = function () { return (typeof currentLang !== 'undefined' && currentLang === 'en') ? 1 : 0; };
+            var tx = function (par) { return par[L()]; };
+            var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+            function abrir(origen) {
+                volverA = origen || document.activeElement; paso = 0; resp = {};
+                modal.hidden = false; document.documentElement.style.overflow = 'hidden';
+                if (window.gtag) gtag('event', 'diagnostico_inicio');
+                pintar();
+            }
+            function cerrar() {
+                modal.hidden = true; document.documentElement.style.overflow = '';
+                if (volverA && volverA.focus) volverA.focus();
+            }
+            function valido(q) {
+                var v = resp[q.id];
+                if (q.t === 'text') return !!(v && v.trim());
+                if (q.t === 'one') return !!v;
+                return !!(v && v.length);
+            }
+            function pintar() {
+                var q = Q[paso], n = Q.length, h = '';
+                prog.textContent = (L() ? 'Question ' : 'Pregunta ') + (paso + 1) + (L() ? ' of ' : ' de ') + n;
+                barra.style.width = ((paso + 1) / n * 100) + '%';
+                h += '<h2 id="dgTitulo" class="dg-q">' + esc(tx([q.es, q.en])) + '</h2>';
+                if (q.hint) h += '<p class="dg-hint">' + esc(tx(q.hint)) + '</p>';
+                if (q.t === 'text') {
+                    h += '<input class="dg-input" id="dgInput" type="text" maxlength="120" autocomplete="off" placeholder="' + esc(tx(q.ph)) + '" value="' + esc(resp[q.id] || '') + '">';
+                } else {
+                    h += '<div class="dg-ops" role="group">';
+                    q.o.forEach(function (o, i) {
+                        var sel = q.t === 'one' ? resp[q.id] === o[0] : (resp[q.id] || []).indexOf(o[0]) > -1;
+                        h += '<button type="button" class="dg-op" data-i="' + i + '" aria-pressed="' + sel + '">' + esc(tx([o[0], o[1]])) + '</button>';
+                    });
+                    h += '</div>';
+                }
+                h += '<p class="dg-err" id="dgErr" role="alert"></p>';
+                h += '<div class="dg-nav"><button type="button" class="dg-atras" id="dgAtras"' + (paso === 0 ? ' hidden' : '') + '>' + (L() ? 'Back' : 'Atrás') + '</button>' +
+                     '<button type="button" class="pill pill-mint" id="dgSig">' + (paso === n - 1 ? (L() ? 'Finish' : 'Terminar') : (L() ? 'Continue' : 'Continuar')) + '</button></div>';
+                cuerpo.innerHTML = h;
+                var inp = document.getElementById('dgInput'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } else cuerpo.querySelector('.dg-op').focus({ preventScroll: true });
+            }
+            function leerTexto() { var inp = document.getElementById('dgInput'); if (inp) resp[Q[paso].id] = inp.value; }
+            function siguiente() {
+                leerTexto(); var q = Q[paso];
+                if (!valido(q)) { document.getElementById('dgErr').textContent = q.t === 'text' ? (L() ? 'Write something to continue.' : 'Escribe algo para continuar.') : (L() ? 'Pick an option to continue.' : 'Elige una opción para continuar.'); return; }
+                if (paso === Q.length - 1) return final();
+                paso++; pintar();
+            }
+            function final() {
+                prog.textContent = L() ? 'Done' : 'Listo'; barra.style.width = '100%';
+                var cuenta = {}, orden = [];
+                (resp.tiempo || []).forEach(function (t) { Q[4].o.forEach(function (o) { if (o[0] === t) { if (!cuenta[o[2]]) { cuenta[o[2]] = 0; orden.push(o[2]); } cuenta[o[2]]++; } }); });
+                orden.sort(function (x, y) { return cuenta[y] - cuenta[x]; });
+                var rec = orden.slice(0, 2);
+                var lista = rec.map(function (k) { return '<a href="#' + k + '" class="dg-rec">' + esc(tx(SRV[k])) + '</a>'; }).join(L() ? ' and ' : ' y ');
+                var lin = ['Hola FlexPoint, quiero un diagnóstico gratuito.'];
+                Q.forEach(function (q) { var v = resp[q.id]; lin.push(q.es + ' ' + (Array.isArray(v) ? v.join(', ') : v)); });
+                var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lin.join('\n'));
+                cuerpo.innerHTML = '<h2 id="dgTitulo" class="dg-q">' + (L() ? 'Thank you, ' : 'Gracias, ') + esc((resp.nombre || '').split(' ')[0]) + '</h2>' +
+                    '<p class="dg-final">' + (L() ? 'From what you tell us, we would start with: ' : 'Por lo que nos cuentas, empezaríamos por: ') + lista + '. ' + (L() ? 'In the diagnosis we refine it with you.' : 'En el diagnóstico lo afinamos contigo.') + '</p>' +
+                    '<p class="dg-final">' + (L() ? 'Send us your answers on WhatsApp and a person on the team will contact you.' : 'Envíanos tus respuestas por WhatsApp y una persona del equipo te contactará.') + '</p>' +
+                    '<div class="dg-nav dg-nav-final"><a class="pill pill-mint" id="dgWa" href="' + url + '" target="_blank" rel="noopener noreferrer">' + (L() ? 'Send via WhatsApp' : 'Enviar por WhatsApp') + '</a>' +
+                    '<a class="pill pill-line" href="' + CAL + '" target="_blank" rel="noopener noreferrer">' + (L() ? 'Book a meeting' : 'Agendar reunión') + '</a></div>' +
+                    '<p class="dg-hint">' + (L() ? 'This site does not store your answers: they are sent only when you send them on WhatsApp.' : 'Este sitio no guarda tus respuestas: se envían solo cuando las mandas por WhatsApp.') + '</p>';
+                if (window.gtag) gtag('event', 'diagnostico_completo');
+                document.getElementById('dgWa').focus();
+                cuerpo.querySelectorAll('.dg-rec').forEach(function (r) { r.addEventListener('click', function () { cerrar(); }); });
+            }
+            cuerpo.addEventListener('click', function (e) {
+                var t = e.target;
+                if (t.id === 'dgSig') return siguiente();
+                if (t.id === 'dgAtras') { leerTexto(); paso = Math.max(0, paso - 1); return pintar(); }
+                if (t.classList.contains('dg-op')) {
+                    var q = Q[paso], v = q.o[+t.dataset.i][0];
+                    if (q.t === 'one') { resp[q.id] = v; pintar(); setTimeout(siguiente, 180); }
+                    else { var arr = resp[q.id] || []; var k = arr.indexOf(v); if (k > -1) arr.splice(k, 1); else arr.push(v); resp[q.id] = arr; t.setAttribute('aria-pressed', k === -1); document.getElementById('dgErr').textContent = ''; }
+                }
+            });
+            cuerpo.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'dgInput') { e.preventDefault(); siguiente(); } });
+            document.getElementById('dgSalir').addEventListener('click', cerrar);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) cerrar(); });
+            document.querySelectorAll('a[href="#diagnostico"]').forEach(function (l) {
+                l.addEventListener('click', function (e) { e.preventDefault(); abrir(l); });
+            });
+        })();
 
         /* ─── CALENDLY ─── */
         function openCalendly() {
